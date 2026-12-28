@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الإملاء الذكي — تمرين الحروف العربية الصعبة</title>
+  <title>الإملاء الذكي — Smart Dictation</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -46,13 +46,14 @@
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
     h1 { margin: 0; font-size: 1.45rem; color: var(--text); }
+    .title-en { font-size: 0.9rem; color: #0369a1; font-weight: 600; direction: ltr; text-align: left; }
 
     .subtitle {
       margin: 4px 0 0;
@@ -67,22 +68,27 @@
       color: var(--text);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border: 1px solid var(--border);
     }
+
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .nav-link {
       background: #e0f2fe;
       color: #0369a1;
       border: 1px solid #7dd3fc;
       border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
       text-decoration: none;
+      text-align: center;
+      line-height: 1.25;
     }
 
     .nav-link:hover { background: #bae6fd; }
+    .nav-link .en { display: block; font-size: 0.74rem; direction: ltr; }
 
     .prompt-box {
       background: #f8fafc;
@@ -204,12 +210,16 @@
     <div class="header">
       <div>
         <h1>الإملاء الذكي</h1>
+        <div class="title-en">Smart Dictation</div>
         <p class="subtitle">استمِعْ واكتُبِ الكَلِمَةَ بِتَركيزٍ عَلَى الحُروفِ الصَّعبَةِ — Listen and spell the Arabic word</p>
       </div>
       <div class="stats">
         <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
         <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 8</span></div>
-        <a class="nav-link" href="./index.html">→ المُرتّب السريع</a>
+        <div class="nav-group">
+          <a class="nav-link" href="./letters.html">دليل الحروف<span class="en">Letters Guide</span></a>
+          <a class="nav-link" href="./index.html">المُرتّب السريع<span class="en">Word Sorter</span></a>
+        </div>
       </div>
     </div>
 
@@ -250,78 +260,14 @@
 
   <script>
     const ITEMS = [
-      {
-        id: "ghurfa",
-        word: "غُرْفَةٌ",
-        audio: "./ghurfa.mp3",
-        focus: "الحروف المستهدفة: غ • ر • ف",
-        hintAr: "مَكانٌ داخِلَ المَنزِلِ لِلنَّومِ أوِ الجُلوسِ.",
-        hintEn: "A room inside a house for sleeping or sitting.",
-        pairsNote: "انتبهْ للفرق بين (غ) المفخّمة و(ع) الحلقية."
-      },
-      {
-        id: "ayn",
-        word: "عَيْنٌ",
-        audio: "./ayn.mp3",
-        focus: "الحروف المستهدفة: ع • ي • ن",
-        hintAr: "عُضوُ الإِبصارِ عِندَ الإِنسانِ.",
-        hintEn: "The organ of sight in humans.",
-        pairsNote: "انتبهْ لمخرج (ع) العميق ولا تخلطْه بـ (غ) أو الهمزة (أ)."
-      },
-      {
-        id: "tabib",
-        word: "طَبِيبٌ",
-        audio: "./tabib.mp3",
-        focus: "الحروف المستهدفة: ط • ب • ي",
-        hintAr: "شَخصٌ يُعالِجُ المَرضى.",
-        hintEn: "A person who treats patients.",
-        pairsNote: "انتبهْ للفرق بين (ط) المطبقة و(ت) المرقّقة."
-      },
-      {
-        id: "zahr",
-        word: "ظَهْرٌ",
-        audio: "./zahr.mp3",
-        focus: "الحروف المستهدفة: ظ • هـ • ر",
-        hintAr: "الجُزءُ الخَلفيُّ مِنَ الجِسمِ، أو وَقتُ مُنتَصَفِ النَّهارِ.",
-        hintEn: "The back of the body, or midday.",
-        pairsNote: "انتبهْ للفرق بين (ظ) الظائية و(ض) الضادية."
-      },
-      {
-        id: "ard",
-        word: "أَرْضٌ",
-        audio: "./ard.mp3",
-        focus: "الحروف المستهدفة: أ • ر • ض",
-        hintAr: "الكَوكَبُ الَّذي نَعيشُ عَلَيهِ.",
-        hintEn: "The planet we live on.",
-        pairsNote: "انتبهْ للفرق بين (ض) و(ظ) و(ص)."
-      },
-      {
-        id: "sabah",
-        word: "صَبَاحٌ",
-        audio: "./sabah.mp3",
-        focus: "الحروف المستهدفة: ص • ب • ا • ح",
-        hintAr: "بِدايَةُ اليَومِ بَعدَ الشُّروقِ.",
-        hintEn: "The beginning of the day after sunrise.",
-        pairsNote: "انتبهْ للفرق بين (ص) و(س) و(ح) في النهاية."
-      },
-      {
-        id: "suq",
-        word: "سُوقٌ",
-        audio: "./suq.mp3",
-        focus: "الحروف المستهدفة: س • و • ق",
-        hintAr: "مَكانٌ لِلشِّراءِ وَالبَيعِ.",
-        hintEn: "A place for buying and selling.",
-        pairsNote: "انتبهْ لمخرج (س) المرقّق مقارنةً بـ (ص)."
-      },
-      {
-        id: "hadiqa",
-        word: "حَدِيقَةٌ",
-        audio: "./hadiqa.mp3",
-        focus: "الحروف المستهدفة: ح • د • ي • ق",
-        hintAr: "مَكانٌ أَخضَرُ فيهِ أَشجارٌ وَأَزهارٌ.",
-        hintEn: "A green place with trees and flowers.",
-        pairsNote: "انتبهْ للفرق بين (ح) الحلقية و(هـ) الخفيفة."
-      }
+      { id: "ghurfa", word: "غُرْفَةٌ", audio: "./ghurfa.mp3", focus: "الحروف المستهدفة: غ • ر • ف", hintAr: "مَكانٌ داخِلَ المَنزِلِ لِلنَّومِ أوِ الجُلوسِ.", hintEn: "A room inside a house for sleeping or sitting.", pairsNote: "انتبهْ للفرق بين (غ) المفخّمة و(ع) الحلقية." },
+      { id: "ayn", word: "عَيْنٌ", audio: "./ayn.mp3", focus: "الحروف المستهدفة: ع • ي • ن", hintAr: "عُضوُ الإِبصارِ عِندَ الإِنسانِ.", hintEn: "The organ of sight in humans.", pairsNote: "انتبهْ لمخرج (ع) العميق ولا تخلطْه بـ (غ) أو الهمزة (أ)." },
+      { id: "tabib", word: "طَبِيبٌ", audio: "./tabib.mp3", focus: "الحروف المستهدفة: ط • ب • ي", hintAr: "شَخصٌ يُعالِجُ المَرضى.", hintEn: "A person who treats patients.", pairsNote: "انتبهْ للفرق بين (ط) المطبقة و(ت) المرقّقة." },
+      { id: "zahr", word: "ظَهْرٌ", audio: "./zahr.mp3", focus: "الحروف المستهدفة: ظ • هـ • ر", hintAr: "الجُزءُ الخَلفيُّ مِنَ الجِسمِ، أو وَقتُ مُنتَصَفِ النَّهارِ.", hintEn: "The back of the body, or midday.", pairsNote: "انتبهْ للفرق بين (ظ) الظائية و(ض) الضادية." },
+      { id: "ard", word: "أَرْضٌ", audio: "./ard.mp3", focus: "الحروف المستهدفة: أ • ر • ض", hintAr: "الكَوكَبُ الَّذي نَعيشُ عَلَيهِ.", hintEn: "The planet we live on.", pairsNote: "انتبهْ للفرق بين (ض) و(ظ) و(ص)." },
+      { id: "sabah", word: "صَبَاحٌ", audio: "./sabah.mp3", focus: "الحروف المستهدفة: ص • ب • ا • ح", hintAr: "بِدايَةُ اليَومِ بَعدَ الشُّروقِ.", hintEn: "The beginning of the day after sunrise.", pairsNote: "انتبهْ للفرق بين (ص) و(س) و(ح) في النهاية." },
+      { id: "suq", word: "سُوقٌ", audio: "./suq.mp3", focus: "الحروف المستهدفة: س • و • ق", hintAr: "مَكانٌ لِلشِّراءِ وَالبَيعِ.", hintEn: "A place for buying and selling.", pairsNote: "انتبهْ لمخرج (س) المرقّق مقارنةً بـ (ص)." },
+      { id: "hadiqa", word: "حَدِيقَةٌ", audio: "./hadiqa.mp3", focus: "الحروف المستهدفة: ح • د • ي • ق", hintAr: "مَكانٌ أَخضَرُ فيهِ أَشجارٌ وَأَزهارٌ.", hintEn: "A green place with trees and flowers.", pairsNote: "انتبهْ للفرق بين (ح) الحلقية و(هـ) الخفيفة." }
     ];
 
     let index = 0;
@@ -338,13 +284,7 @@
     const nextBtn = document.getElementById("nextBtn");
 
     function normalizeArabic(str) {
-      return str
-        .replace(/ـ/g, "")
-        .replace(/[إأآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/\s+/g, "")
-        .trim();
+      return str.replace(/ـ/g, "").replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/[\u064B-\u065F\u0670]/g, "").replace(/\s+/g, "").trim();
     }
 
     function loadItem() {
