@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإملاء الذكي — تمرين الحروف العربية الصعبة</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --info: #38bdf8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg), #111827);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      background: var(--card-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .prompt-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .target-letters {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .hint-ar { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .hint-en { font-size: 0.93rem; color: #93c5fd; direction: ltr; text-align: left; margin-bottom: 10px; }
+    .example { color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+    .example-en { color: #94a3b8; font-size: 0.86rem; direction: ltr; text-align: left; margin-top: 2px; }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1 1 280px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .diacritics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .dia-btn {
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-width: 44px;
+      height: 42px;
+      font-size: 1.3rem;
+      padding: 0 10px;
+      cursor: pointer;
+    }
+
+    .dia-btn:hover { background: var(--card-2); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button.action-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--card-2); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: none;
+      line-height: 1.75;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--accent); }
+    .feedback.err { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); }
+    .feedback.info { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--warn); }
+
+    .audio-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>الإملاء الذكي</h1>
+        <p class="subtitle">استمِعْ واكتُبِ الكَلِمَةَ بِتَركيزٍ عَلَى الحُروفِ الصَّعبَةِ — Listen and spell the Arabic word</p>
+      </div>
+      <div class="stats">
+        <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
+        <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 8</span></div>
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="target-letters" id="focusBadge"></div>
+      <div class="hint-ar" id="hintAr"></div>
+      <div class="hint-en" id="hintEn"></div>
+      <div class="example" id="example"></div>
+      <div class="example-en" id="exampleEn"></div>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="answerInput" placeholder="اكتُبِ الكَلِمَةَ هُنا..." autocomplete="off" />
+    </div>
+
+    <div class="diacritics-bar" aria-label="حركات التشكيل">
+      <button type="button" class="dia-btn" data-mark="َ">ـَ</button>
+      <button type="button" class="dia-btn" data-mark="ُ">ـُ</button>
+      <button type="button" class="dia-btn" data-mark="ِ">ـِ</button>
+      <button type="button" class="dia-btn" data-mark="ْ">ـْ</button>
+      <button type="button" class="dia-btn" data-mark="ّ">ـّ</button>
+      <button type="button" class="dia-btn" data-mark="ً">ـً</button>
+      <button type="button" class="dia-btn" data-mark="ٌ">ـٌ</button>
+      <button type="button" class="dia-btn" data-mark="ٍ">ـٍ</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="action-btn btn-secondary" id="playBtn">استماعٌ (Listen)</button>
+      <button type="button" class="action-btn btn-primary" id="checkBtn">تَحَقَّقْ (Check)</button>
+      <button type="button" class="action-btn btn-secondary" id="hintBtn">تَلميحٌ (Hint)</button>
+      <button type="button" class="action-btn btn-secondary" id="clearBtn">مَسحٌ (Clear)</button>
+      <button type="button" class="action-btn btn-secondary" id="nextBtn" style="display:none;">الكَلِمَةُ التّالِيَةُ (Next)</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="audio-note">
+      مسار الصوت المتوقع لكل كلمة: <code>./audio/dictation/&lt;id&gt;.mp3</code> (مع بديل تلقائي للنطق الصوتي إن لم يُرفع الملف بعد).
+    </div>
+  </div>
+
+  <script>
+    // ضع ملفات MP3 الجديدة داخل مجلد: audio/dictation/
+    const ITEMS = [
+      {
+        id: "ghurfa",
+        word: "غُرْفَةٌ",
+        audio: "./audio/dictation/ghurfa.mp3",
+        focus: "الحروف المستهدفة: غ • ر • ف",
+        hintAr: "مَكانٌ داخِلَ المَنزِلِ لِلنَّومِ أوِ الجُلوسِ.",
+        hintEn: "A room inside a house for sleeping or sitting.",
+        example: "أَجْلِسُ في غُرْفَةِ الضُّيوفِ.",
+        exampleEn: "Example: I sit in the guest room.",
+        pairsNote: "انتبهْ للفرق بين (غ) المفخّمة و(ع) الحلقية."
+      },
+      {
+        id: "ayn",
+        word: "عَيْنٌ",
+        audio: "./audio/dictation/ayn.mp3",
+        focus: "الحروف المستهدفة: ع • ي • ن",
+        hintAr: "عُضوُ الإِبصارِ عِندَ الإِنسانِ.",
+        hintEn: "The organ of sight in humans.",
+        example: "أُغْمِضُ عَيْنَيَّ قَليلاً.",
+        exampleEn: "Example: I close my eyes for a moment.",
+        pairsNote: "انتبهْ لمخرج (ع) العميق ولا تخلطْه بـ (غ) أو الهمزة (أ)."
+      },
+      {
+        id: "tabib",
+        word: "طَبِيبٌ",
+        audio: "./audio/dictation/tabib.mp3",
+        focus: "الحروف المستهدفة: ط • ب • ي",
+        hintAr: "شَخصٌ يُعالِجُ المَرضى.",
+        hintEn: "A person who treats patients.",
+        example: "ذَهَبْتُ إِلى الطَّبِيبِ صَباحاً.",
+        exampleEn: "Example: I went to the doctor in the morning.",
+        pairsNote: "انتبهْ للفرق بين (ط) المطبقة و(ت) المرقّقة."
+      },
+      {
+        id: "zahr",
+        word: "ظَهْرٌ",
+        audio: "./audio/dictation/zahr.mp3",
+        focus: "الحروف المستهدفة: ظ • هـ • ر",
+        hintAr: "الجُزءُ الخَلفيُّ مِنَ الجِسمِ، أو وَقتُ مُنتَصَفِ النَّهارِ.",
+        hintEn: "The back of the body, or midday.",
+        example: "نَلْتَقي بَعدَ الظُّهْرِ.",
+        exampleEn: "Example: We meet after noon.",
+        pairsNote: "انتبهْ للفرق بين (ظ) الظائية و(ض) الضادية."
+      },
+      {
+        id: "ard",
+        word: "أَرْضٌ",
+        audio: "./audio/dictation/ard.mp3",
+        focus: "الحروف المستهدفة: أ • ر • ض",
+        hintAr: "الكَوكَبُ الَّذي نَعيشُ عَلَيهِ.",
+        hintEn: "The planet we live on.",
+        example: "الأَرْضُ واسِعَةٌ.",
+        exampleEn: "Example: The earth is vast.",
+        pairsNote: "انتبهْ للفرق بين (ض) و(ظ) و(ص)."
+      },
+      {
+        id: "sabah",
+        word: "صَبَاحٌ",
+        audio: "./audio/dictation/sabah.mp3",
+        focus: "الحروف المستهدفة: ص • ب • ا • ح",
+        hintAr: "بِدايَةُ اليَومِ بَعدَ الشُّروقِ.",
+        hintEn: "The beginning of the day after sunrise.",
+        example: "صَبَاحُ الخَيرِ يا صَديقي.",
+        exampleEn: "Example: Good morning, my friend.",
+        pairsNote: "انتبهْ للفرق بين (ص) و(س) و(ح) في النهاية."
+      },
+      {
+        id: "suq",
+        word: "سُوقٌ",
+        audio: "./audio/dictation/suq.mp3",
+        focus: "الحروف المستهدفة: س • و • ق",
+        hintAr: "مَكانٌ لِلشِّراءِ وَالبَيعِ.",
+        hintEn: "A place for buying and selling.",
+        example: "أَشْتَري الفاكِهَةَ مِنَ السُّوقِ.",
+        exampleEn: "Example: I buy fruit from the market.",
+        pairsNote: "انتبهْ لمخرج (س) المرقّق مقارنةً بـ (ص)."
+      },
+      {
+        id: "hadiqa",
+        word: "حَدِيقَةٌ",
+        audio: "./audio/dictation/hadiqa.mp3",
+        focus: "الحروف المستهدفة: ح • د • ي • ق",
+        hintAr: "مَكانٌ أَخضَرُ فيهِ أَشجارٌ وَأَزهارٌ.",
+        hintEn: "A green place with trees and flowers.",
+        example: "نَتَنَزَّهُ في الحَدِيقَةِ مَساءً.",
+        exampleEn: "Example: We stroll in the park in the evening.",
+        pairsNote: "انتبهْ للفرق بين (ح) الحلقية و(هـ) الخفيفة."
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+    let currentAudio = null;
+
+    const focusBadgeEl = document.getElementById("focusBadge");
+    const hintArEl = document.getElementById("hintAr");
+    const hintEnEl = document.getElementById("hintEn");
+    const exampleEl = document.getElementById("example");
+    const exampleEnEl = document.getElementById("exampleEn");
+    const answerInput = document.getElementById("answerInput");
+    const scoreEl = document.getElementById("score");
+    const progressEl = document.getElementById("progress");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function normalizeArabic(str) {
+      return str
+        .replace(/ـ/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/[ً-ٰٟ]/g, "")
+        .replace(/\s+/g, "")
+        .trim();
+    }
+
+    function loadItem() {
+      const item = ITEMS[index];
+      focusBadgeEl.textContent = item.focus;
+      hintArEl.textContent = "المَعنى: " + item.hintAr;
+      hintEnEl.textContent = item.hintEn;
+      exampleEl.textContent = "مِثالٌ: " + item.example;
+      exampleEnEl.textContent = item.exampleEn;
+      progressEl.textContent = `${index + 1} / ${ITEMS.length}`;
+      answerInput.value = "";
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "";
+      nextBtn.style.display = "none";
+      answerInput.focus();
+    }
+
+    function speakFallback(word) {
+      if (!("speechSynthesis" in window)) return false;
+      const voices = speechSynthesis.getVoices() || [];
+      const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
+      if (!arVoice) return false;
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.voice = arVoice;
+      utter.lang = arVoice.lang;
+      utter.rate = 0.85;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+      return true;
+    }
+
+    document.querySelectorAll(".dia-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mark = btn.dataset.mark;
+        const start = answerInput.selectionStart ?? answerInput.value.length;
+        const end = answerInput.selectionEnd ?? answerInput.value.length;
+        answerInput.value = answerInput.value.slice(0, start) + mark + answerInput.value.slice(end);
+        answerInput.focus();
+        answerInput.setSelectionRange(start + mark.length, start + mark.length);
+      });
+    });
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      const item = ITEMS[index];
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(item.audio);
+      currentAudio.play().catch(() => {
+        if (!speakFallback(item.word)) {
+          feedbackEl.className = "feedback show info";
+          feedbackEl.textContent = `لم يُعثر على ملف الصوت (${item.audio}) بعد، ولا يوجد صوت عربي في المتصفح. ارفعي التسجيل بصيغة MP3 في هذا المسار.`;
+        }
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const item = ITEMS[index];
+      const userVal = normalizeArabic(answerInput.value);
+      const targetVal = normalizeArabic(item.word);
+
+      if (!userVal) {
+        feedbackEl.className = "feedback show info";
+        feedbackEl.textContent = "اكتُبِي الكَلِمَةَ أَوَّلاً ثُمَّ اضغَطي تَحَقَّقْ.";
+        return;
+      }
+
+      if (userVal === targetVal) {
+        score += 10;
+        scoreEl.textContent = score;
+        feedbackEl.className = "feedback show ok";
+        feedbackEl.textContent = `مُمتازٌ! الكَلِمَةُ الصَّحيحَةُ: ${item.word} — ${item.pairsNote}`;
+        nextBtn.style.display = "inline-block";
+      } else {
+        feedbackEl.className = "feedback show err";
+        feedbackEl.textContent = `حاوِلي مَرَّةً أُخرى. ${item.pairsNote}`;
+      }
+    });
+
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      const item = ITEMS[index];
+      const clean = normalizeArabic(item.word);
+      feedbackEl.className = "feedback show info";
+      feedbackEl.textContent = `تَلميحٌ: عدد الحروف ${clean.length}، تبدأ بـ «${clean[0]}» وتنتهي بـ «${clean[clean.length - 1]}».`;
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      answerInput.value = "";
+      feedbackEl.className = "feedback";
+      answerInput.focus();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % ITEMS.length;
+      loadItem();
+    });
+
+    answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("checkBtn").click();
+    });
+
+    loadItem();
+  </script>
+</body>
+</html>
