@@ -6,17 +6,17 @@
   <title>الإملاء الذكي — تمرين الحروف العربية الصعبة</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #334155;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --info: #38bdf8;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --info: #0284c7;
+      --border: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
@@ -24,7 +24,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(160deg, var(--bg), #111827);
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -40,7 +40,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
     }
 
     .header {
@@ -52,7 +52,7 @@
       margin-bottom: 18px;
     }
 
-    h1 { margin: 0; font-size: 1.45rem; }
+    h1 { margin: 0; font-size: 1.45rem; color: var(--text); }
 
     .subtitle {
       margin: 4px 0 0;
@@ -64,6 +64,7 @@
 
     .pill {
       background: var(--card-2);
+      color: var(--text);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
@@ -71,9 +72,9 @@
     }
 
     .nav-link {
-      background: rgba(56, 189, 248, 0.16);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
       border-radius: 12px;
       padding: 8px 14px;
       font-size: 0.9rem;
@@ -81,10 +82,10 @@
       text-decoration: none;
     }
 
-    .nav-link:hover { background: rgba(56, 189, 248, 0.28); }
+    .nav-link:hover { background: #bae6fd; }
 
     .prompt-box {
-      background: rgba(15, 23, 42, 0.72);
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -93,19 +94,18 @@
 
     .target-letters {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #bae6fd;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.88rem;
+      font-weight: 600;
       margin-bottom: 10px;
     }
 
-    .hint-ar { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-    .hint-en { font-size: 0.93rem; color: #93c5fd; direction: ltr; text-align: left; margin-bottom: 10px; }
-    .example { color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
-    .example-en { color: #94a3b8; font-size: 0.86rem; direction: ltr; text-align: left; margin-top: 2px; }
+    .hint-ar { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .hint-en { font-size: 0.93rem; color: #0369a1; direction: ltr; text-align: left; }
 
     .input-row {
       display: flex;
@@ -117,8 +117,8 @@
 
     input[type="text"] {
       flex: 1 1 280px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 2px solid rgba(148, 163, 184, 0.45);
+      background: #ffffff;
+      border: 2px solid #94a3b8;
       border-radius: 14px;
       padding: 14px 16px;
       color: var(--text);
@@ -130,6 +130,7 @@
 
     input[type="text"]:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
     }
 
     .diacritics-bar {
@@ -140,7 +141,7 @@
     }
 
     .dia-btn {
-      background: rgba(15, 23, 42, 0.55);
+      background: #f1f5f9;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -151,7 +152,7 @@
       cursor: pointer;
     }
 
-    .dia-btn:hover { background: var(--card-2); }
+    .dia-btn:hover { background: #e2e8f0; }
 
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -165,10 +166,10 @@
       transition: background 0.15s;
     }
 
-    .btn-primary { background: var(--accent); color: #052e16; }
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-    .btn-secondary { background: var(--card-2); color: var(--text); }
-    .btn-secondary:hover { background: #475569; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
 
     .feedback {
       margin-top: 16px;
@@ -180,14 +181,21 @@
     }
 
     .feedback.show { display: block; }
-    .feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--accent); }
-    .feedback.err { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); }
-    .feedback.info { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--warn); }
+    .feedback.ok { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
+    .feedback.err { background: #fef2f2; border: 1px solid #f87171; color: #991b1b; }
+    .feedback.info { background: #fffbeb; border: 1px solid #fbbf24; color: #92400e; }
 
     .audio-note {
       margin-top: 12px;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
     }
   </style>
 </head>
@@ -209,8 +217,6 @@
       <div class="target-letters" id="focusBadge"></div>
       <div class="hint-ar" id="hintAr"></div>
       <div class="hint-en" id="hintEn"></div>
-      <div class="example" id="example"></div>
-      <div class="example-en" id="exampleEn"></div>
     </div>
 
     <div class="input-row">
@@ -251,8 +257,6 @@
         focus: "الحروف المستهدفة: غ • ر • ف",
         hintAr: "مَكانٌ داخِلَ المَنزِلِ لِلنَّومِ أوِ الجُلوسِ.",
         hintEn: "A room inside a house for sleeping or sitting.",
-        example: "أَجْلِسُ في غُرْفَةِ الضُّيوفِ.",
-        exampleEn: "Example: I sit in the guest room.",
         pairsNote: "انتبهْ للفرق بين (غ) المفخّمة و(ع) الحلقية."
       },
       {
@@ -262,8 +266,6 @@
         focus: "الحروف المستهدفة: ع • ي • ن",
         hintAr: "عُضوُ الإِبصارِ عِندَ الإِنسانِ.",
         hintEn: "The organ of sight in humans.",
-        example: "أُغْمِضُ عَيْنَيَّ قَليلاً.",
-        exampleEn: "Example: I close my eyes for a moment.",
         pairsNote: "انتبهْ لمخرج (ع) العميق ولا تخلطْه بـ (غ) أو الهمزة (أ)."
       },
       {
@@ -273,8 +275,6 @@
         focus: "الحروف المستهدفة: ط • ب • ي",
         hintAr: "شَخصٌ يُعالِجُ المَرضى.",
         hintEn: "A person who treats patients.",
-        example: "ذَهَبْتُ إِلى الطَّبِيبِ صَباحاً.",
-        exampleEn: "Example: I went to the doctor in the morning.",
         pairsNote: "انتبهْ للفرق بين (ط) المطبقة و(ت) المرقّقة."
       },
       {
@@ -284,8 +284,6 @@
         focus: "الحروف المستهدفة: ظ • هـ • ر",
         hintAr: "الجُزءُ الخَلفيُّ مِنَ الجِسمِ، أو وَقتُ مُنتَصَفِ النَّهارِ.",
         hintEn: "The back of the body, or midday.",
-        example: "نَلْتَقي بَعدَ الظُّهْرِ.",
-        exampleEn: "Example: We meet after noon.",
         pairsNote: "انتبهْ للفرق بين (ظ) الظائية و(ض) الضادية."
       },
       {
@@ -295,8 +293,6 @@
         focus: "الحروف المستهدفة: أ • ر • ض",
         hintAr: "الكَوكَبُ الَّذي نَعيشُ عَلَيهِ.",
         hintEn: "The planet we live on.",
-        example: "الأَرْضُ واسِعَةٌ.",
-        exampleEn: "Example: The earth is vast.",
         pairsNote: "انتبهْ للفرق بين (ض) و(ظ) و(ص)."
       },
       {
@@ -306,8 +302,6 @@
         focus: "الحروف المستهدفة: ص • ب • ا • ح",
         hintAr: "بِدايَةُ اليَومِ بَعدَ الشُّروقِ.",
         hintEn: "The beginning of the day after sunrise.",
-        example: "صَبَاحُ الخَيرِ يا صَديقي.",
-        exampleEn: "Example: Good morning, my friend.",
         pairsNote: "انتبهْ للفرق بين (ص) و(س) و(ح) في النهاية."
       },
       {
@@ -317,8 +311,6 @@
         focus: "الحروف المستهدفة: س • و • ق",
         hintAr: "مَكانٌ لِلشِّراءِ وَالبَيعِ.",
         hintEn: "A place for buying and selling.",
-        example: "أَشْتَري الفاكِهَةَ مِنَ السُّوقِ.",
-        exampleEn: "Example: I buy fruit from the market.",
         pairsNote: "انتبهْ لمخرج (س) المرقّق مقارنةً بـ (ص)."
       },
       {
@@ -328,8 +320,6 @@
         focus: "الحروف المستهدفة: ح • د • ي • ق",
         hintAr: "مَكانٌ أَخضَرُ فيهِ أَشجارٌ وَأَزهارٌ.",
         hintEn: "A green place with trees and flowers.",
-        example: "نَتَنَزَّهُ في الحَدِيقَةِ مَساءً.",
-        exampleEn: "Example: We stroll in the park in the evening.",
         pairsNote: "انتبهْ للفرق بين (ح) الحلقية و(هـ) الخفيفة."
       }
     ];
@@ -341,8 +331,6 @@
     const focusBadgeEl = document.getElementById("focusBadge");
     const hintArEl = document.getElementById("hintAr");
     const hintEnEl = document.getElementById("hintEn");
-    const exampleEl = document.getElementById("example");
-    const exampleEnEl = document.getElementById("exampleEn");
     const answerInput = document.getElementById("answerInput");
     const scoreEl = document.getElementById("score");
     const progressEl = document.getElementById("progress");
@@ -364,8 +352,6 @@
       focusBadgeEl.textContent = item.focus;
       hintArEl.textContent = "المَعنى: " + item.hintAr;
       hintEnEl.textContent = item.hintEn;
-      exampleEl.textContent = "مِثالٌ: " + item.example;
-      exampleEnEl.textContent = item.exampleEn;
       progressEl.textContent = `${index + 1} / ${ITEMS.length}`;
       answerInput.value = "";
       feedbackEl.className = "feedback";
