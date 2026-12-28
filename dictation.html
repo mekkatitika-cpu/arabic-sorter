@@ -60,7 +60,7 @@
       font-size: 0.92rem;
     }
 
-    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .pill {
       background: var(--card-2);
@@ -69,6 +69,19 @@
       font-size: 0.9rem;
       border: 1px solid var(--border);
     }
+
+    .nav-link {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-link:hover { background: rgba(56, 189, 248, 0.28); }
 
     .prompt-box {
       background: rgba(15, 23, 42, 0.72);
@@ -188,6 +201,7 @@
       <div class="stats">
         <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
         <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 8</span></div>
+        <a class="nav-link" href="./index.html">→ المُرتّب السريع</a>
       </div>
     </div>
 
@@ -224,17 +238,16 @@
 
     <div class="feedback" id="feedback"></div>
     <div class="audio-note">
-      مسار الصوت المتوقع لكل كلمة: <code>./audio/dictation/&lt;id&gt;.mp3</code> (مع بديل تلقائي للنطق الصوتي إن لم يُرفع الملف بعد).
+      مسارات الصوت مضبوطة على الجذر مباشرة: <code>./&lt;id&gt;.mp3</code> (مع بديل تلقائي للنطق الصوتي).
     </div>
   </div>
 
   <script>
-    // ضع ملفات MP3 الجديدة داخل مجلد: audio/dictation/
     const ITEMS = [
       {
         id: "ghurfa",
         word: "غُرْفَةٌ",
-        audio: "./audio/dictation/ghurfa.mp3",
+        audio: "./ghurfa.mp3",
         focus: "الحروف المستهدفة: غ • ر • ف",
         hintAr: "مَكانٌ داخِلَ المَنزِلِ لِلنَّومِ أوِ الجُلوسِ.",
         hintEn: "A room inside a house for sleeping or sitting.",
@@ -245,7 +258,7 @@
       {
         id: "ayn",
         word: "عَيْنٌ",
-        audio: "./audio/dictation/ayn.mp3",
+        audio: "./ayn.mp3",
         focus: "الحروف المستهدفة: ع • ي • ن",
         hintAr: "عُضوُ الإِبصارِ عِندَ الإِنسانِ.",
         hintEn: "The organ of sight in humans.",
@@ -256,7 +269,7 @@
       {
         id: "tabib",
         word: "طَبِيبٌ",
-        audio: "./audio/dictation/tabib.mp3",
+        audio: "./tabib.mp3",
         focus: "الحروف المستهدفة: ط • ب • ي",
         hintAr: "شَخصٌ يُعالِجُ المَرضى.",
         hintEn: "A person who treats patients.",
@@ -267,7 +280,7 @@
       {
         id: "zahr",
         word: "ظَهْرٌ",
-        audio: "./audio/dictation/zahr.mp3",
+        audio: "./zahr.mp3",
         focus: "الحروف المستهدفة: ظ • هـ • ر",
         hintAr: "الجُزءُ الخَلفيُّ مِنَ الجِسمِ، أو وَقتُ مُنتَصَفِ النَّهارِ.",
         hintEn: "The back of the body, or midday.",
@@ -278,7 +291,7 @@
       {
         id: "ard",
         word: "أَرْضٌ",
-        audio: "./audio/dictation/ard.mp3",
+        audio: "./ard.mp3",
         focus: "الحروف المستهدفة: أ • ر • ض",
         hintAr: "الكَوكَبُ الَّذي نَعيشُ عَلَيهِ.",
         hintEn: "The planet we live on.",
@@ -289,7 +302,7 @@
       {
         id: "sabah",
         word: "صَبَاحٌ",
-        audio: "./audio/dictation/sabah.mp3",
+        audio: "./sabah.mp3",
         focus: "الحروف المستهدفة: ص • ب • ا • ح",
         hintAr: "بِدايَةُ اليَومِ بَعدَ الشُّروقِ.",
         hintEn: "The beginning of the day after sunrise.",
@@ -300,7 +313,7 @@
       {
         id: "suq",
         word: "سُوقٌ",
-        audio: "./audio/dictation/suq.mp3",
+        audio: "./suq.mp3",
         focus: "الحروف المستهدفة: س • و • ق",
         hintAr: "مَكانٌ لِلشِّراءِ وَالبَيعِ.",
         hintEn: "A place for buying and selling.",
@@ -311,7 +324,7 @@
       {
         id: "hadiqa",
         word: "حَدِيقَةٌ",
-        audio: "./audio/dictation/hadiqa.mp3",
+        audio: "./hadiqa.mp3",
         focus: "الحروف المستهدفة: ح • د • ي • ق",
         hintAr: "مَكانٌ أَخضَرُ فيهِ أَشجارٌ وَأَزهارٌ.",
         hintEn: "A green place with trees and flowers.",
@@ -341,7 +354,7 @@
         .replace(/ـ/g, "")
         .replace(/[إأآا]/g, "ا")
         .replace(/ى/g, "ي")
-        .replace(/[ً-ٰٟ]/g, "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
         .replace(/\s+/g, "")
         .trim();
     }
@@ -393,7 +406,7 @@
       currentAudio.play().catch(() => {
         if (!speakFallback(item.word)) {
           feedbackEl.className = "feedback show info";
-          feedbackEl.textContent = `لم يُعثر على ملف الصوت (${item.audio}) بعد، ولا يوجد صوت عربي في المتصفح. ارفعي التسجيل بصيغة MP3 في هذا المسار.`;
+          feedbackEl.textContent = `لم يُعثر على ملف الصوت (${item.audio}) في جذر المستودع بعد.`;
         }
       });
     });

@@ -139,7 +139,7 @@
 
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    button {
+    button, a.nav-link {
       cursor: pointer;
       border: none;
       border-radius: 12px;
@@ -147,12 +147,18 @@
       font-size: 0.95rem;
       font-weight: 600;
       transition: background 0.15s, opacity 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-primary { background: var(--accent); color: #052e16; }
     .btn-primary:hover { background: var(--accent-hover); color: #fff; }
     .btn-secondary { background: var(--card-2); color: var(--text); }
     .btn-secondary:hover { background: #475569; }
+    .nav-link { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .nav-link:hover { background: rgba(56, 189, 248, 0.28); }
 
     .feedback {
       margin-top: 16px;
@@ -179,6 +185,7 @@
       <div class="stats">
         <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
         <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 4</span></div>
+        <a class="nav-link" href="./dictation.html">الإملاء الذكي ←</a>
       </div>
     </div>
 
@@ -217,7 +224,11 @@
     const WORDS = [
       {
         word: "مَكْتَبٌ",
-        audio: "./audio/maktab.mp3",
+        audioCandidates: [
+          "./maktab.mp3",
+          "./Maktab%D9%85%D9%8E%D9%83%D9%92%D8%AA%D9%8E%D8%A8.mp3",
+          "./Maktabمَكْتَب.mp3"
+        ],
         letters: ["مَـ", "كْـ", "تَـ", "بٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني مَكانَ العَمَلِ أوِ الدِّراسَةِ؟",
         questionEn: "Which word means a place for work or study?",
@@ -227,7 +238,11 @@
       },
       {
         word: "قَهْوَةٌ",
-        audio: "./audio/qahwa.mp3",
+        audioCandidates: [
+          "./qahwa.mp3",
+          "./Qahwa%D9%82%D9%87%D9%88%D8%A9.mp3",
+          "./Qahwaقهوة.mp3"
+        ],
         letters: ["قَـ", "هْـ", "وَ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَدُلُّ عَلَى مَشروبٍ ساخِنٍ شائِعٍ؟",
         questionEn: "Which word refers to a common hot drink?",
@@ -237,7 +252,11 @@
       },
       {
         word: "مَدينَةٌ",
-        audio: "./audio/madina.mp3",
+        audioCandidates: [
+          "./madina.mp3",
+          "./Madina%D9%85%D9%8E%D8%AF%D9%8A%D9%86%D9%8E%D8%A9.mp3",
+          "./Madinaمَدينَة.mp3"
+        ],
         letters: ["مَـ", "دِ", "يـ", "نَـ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني تَجَمُّعاً حَضَرِيّاً كَبيراً؟",
         questionEn: "Which word means a large urban settlement?",
@@ -247,7 +266,11 @@
       },
       {
         word: "رِسالَةٌ",
-        audio: "./audio/risala.mp3",
+        audioCandidates: [
+          "./risala.mp3",
+          "./%D8%B1%D9%90%D8%B3%D8%A7%D9%84%D9%8E%D8%A9risaala.mp3",
+          "./رِسالَةrisaala.mp3"
+        ],
         letters: ["رِ", "سـ", "ا", "لَـ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني نَصّاً يُرسَلُ لِلتَّواصُلِ؟",
         questionEn: "Which word means a text sent for communication?",
@@ -284,7 +307,7 @@
     }
 
     function normalizeArabic(str) {
-      return str.replace(/ـ/g, "").replace(/[ً-ٰٟ]/g, "").trim();
+      return str.replace(/ـ/g, "").replace(/[\u064B-\u065F\u0670]/g, "").trim();
     }
 
     function createTile(char) {
@@ -352,6 +375,19 @@
       return true;
     }
 
+    function playCandidates(candidates, fallbackWord, idx = 0) {
+      if (idx >= candidates.length) {
+        if (!speakFallback(fallbackWord)) {
+          feedbackEl.className = "feedback show info";
+          feedbackEl.textContent = `تعذّر تشغيل ملف الصوت في الجذر. تأكدي من رفع ${candidates[0]} بجانب index.html.`;
+        }
+        return;
+      }
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(candidates[idx]);
+      currentAudio.play().catch(() => playCandidates(candidates, fallbackWord, idx + 1));
+    }
+
     document.getElementById("checkBtn").addEventListener("click", () => {
       const item = WORDS[index];
       const tiles = [...dropZone.querySelectorAll(".tile")];
@@ -387,14 +423,7 @@
 
     document.getElementById("speakBtn").addEventListener("click", () => {
       const item = WORDS[index];
-      if (currentAudio) currentAudio.pause();
-      currentAudio = new Audio(item.audio);
-      currentAudio.play().catch(() => {
-        if (!speakFallback(item.word)) {
-          feedbackEl.className = "feedback show info";
-          feedbackEl.textContent = `تعذّر تشغيل الملف الصوتي (${item.audio}). تأكدي من وجود مجلد audio وملفات MP3 بجانب index.html على GitHub Pages.`;
-        }
-      });
+      playCandidates(item.audioCandidates, item.word, 0);
     });
 
     document.getElementById("resetBtn").addEventListener("click", loadWord);
