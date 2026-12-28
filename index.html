@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المُرتّب السريع — لعبة ترتيب الحروف العربية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg), #111827);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      background: var(--card-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .prompt-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .question-ar { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .question-en { font-size: 0.95rem; color: #93c5fd; direction: ltr; text-align: left; margin-bottom: 10px; }
+    .meaning { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .example { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+    .example-en { color: #94a3b8; font-size: 0.88rem; direction: ltr; text-align: left; margin-top: 2px; }
+
+    .zone-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zone-label span[dir="ltr"] { direction: ltr; color: #93c5fd; font-size: 0.84rem; }
+
+    .drop-zone, .bank-zone {
+      min-height: 82px;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .drop-zone {
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .drop-zone.drag-over { border-color: var(--accent); background: rgba(16, 185, 129, 0.14); }
+    .bank-zone { border: 1px solid var(--border); background: rgba(15, 23, 42, 0.28); }
+
+    .tile {
+      user-select: none;
+      cursor: grab;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      min-width: 60px;
+      height: 60px;
+      padding: 0 14px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .tile:active { cursor: grabbing; transform: scale(0.96); }
+    .tile.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent); }
+    .tile.wrong { background: rgba(239, 68, 68, 0.24); border-color: var(--danger); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--card-2); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--accent); }
+    .feedback.err { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); }
+    .feedback.info { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--warn); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>المُرتّب السريع</h1>
+        <p class="subtitle">رتّبِ الحُروفَ لِتَكوينِ الكَلِمَةِ الصَّحيحَةِ — Arrange the letters to form the correct word</p>
+      </div>
+      <div class="stats">
+        <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
+        <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 4</span></div>
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="question-ar" id="questionAr"></div>
+      <div class="question-en" id="questionEn"></div>
+      <div class="meaning" id="meaning"></div>
+      <div class="example" id="example"></div>
+      <div class="example-en" id="exampleEn"></div>
+    </div>
+
+    <div class="zone-label">
+      <span>مِنطَقَةُ تَكوينِ الكَلِمَةِ (اسحَبِ الحُروفَ أو انقُر عَلَيها):</span>
+      <span dir="ltr">Drop zone (drag or click tiles)</span>
+    </div>
+    <div class="drop-zone" id="dropZone"></div>
+
+    <div class="zone-label">
+      <span>الحُروفُ المُتاحَةُ:</span>
+      <span dir="ltr">Available letters</span>
+    </div>
+    <div class="bank-zone" id="bankZone"></div>
+
+    <div class="actions">
+      <button class="btn-primary" id="checkBtn">تَحَقَّقْ (Check)</button>
+      <button class="btn-secondary" id="clearBtn">إفراغٌ (Clear)</button>
+      <button class="btn-secondary" id="speakBtn">نُطقُ الكَلِمَةِ (Speak)</button>
+      <button class="btn-secondary" id="resetBtn">إعادَةُ التَّحميلِ (Reload)</button>
+      <button class="btn-secondary" id="nextBtn" style="display:none;">الكَلِمَةُ التّالِيَةُ (Next)</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script>
+    const WORDS = [
+      {
+        word: "مَكْتَبٌ",
+        audio: "./audio/maktab.mp3",
+        letters: ["مَـ", "كْـ", "تَـ", "بٌ"],
+        questionAr: "ما الكَلِمَةُ الَّتي تَعني مَكانَ العَمَلِ أوِ الدِّراسَةِ؟",
+        questionEn: "Which word means a place for work or study?",
+        meaning: "المَعنى: مَكتَبٌ (Office / Desk)",
+        example: "أَضَعُ الحاسوبَ عَلَى المَكْتَبِ كُلَّ صَباحٍ.",
+        exampleEn: "Example: I put the computer on the desk every morning."
+      },
+      {
+        word: "قَهْوَةٌ",
+        audio: "./audio/qahwa.mp3",
+        letters: ["قَـ", "هْـ", "وَ", "ةٌ"],
+        questionAr: "ما الكَلِمَةُ الَّتي تَدُلُّ عَلَى مَشروبٍ ساخِنٍ شائِعٍ؟",
+        questionEn: "Which word refers to a common hot drink?",
+        meaning: "المَعنى: قَهوَةٌ (Coffee)",
+        example: "أَشْرَبُ فِنْجانَ قَهْوَةٍ قَبْلَ الاجْتِماعِ.",
+        exampleEn: "Example: I drink a cup of coffee before the meeting."
+      },
+      {
+        word: "مَدينَةٌ",
+        audio: "./audio/madina.mp3",
+        letters: ["مَـ", "دِ", "يـ", "نَـ", "ةٌ"],
+        questionAr: "ما الكَلِمَةُ الَّتي تَعني تَجَمُّعاً حَضَرِيّاً كَبيراً؟",
+        questionEn: "Which word means a large urban settlement?",
+        meaning: "المَعنى: مَدينَةٌ (City)",
+        example: "هَذِهِ المَدينَةُ جَميلَةٌ وَهادِئَةٌ.",
+        exampleEn: "Example: This city is beautiful and quiet."
+      },
+      {
+        word: "رِسالَةٌ",
+        audio: "./audio/risala.mp3",
+        letters: ["رِ", "سـ", "ا", "لَـ", "ةٌ"],
+        questionAr: "ما الكَلِمَةُ الَّتي تَعني نَصّاً يُرسَلُ لِلتَّواصُلِ؟",
+        questionEn: "Which word means a text sent for communication?",
+        meaning: "المَعنى: رِسالَةٌ (Message)",
+        example: "أَرْسَلْتُ رِسالَةً قَصيرَةً إِلى زَميلي.",
+        exampleEn: "Example: I sent a short message to my colleague."
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+    let draggedTile = null;
+    let currentAudio = null;
+
+    const dropZone = document.getElementById("dropZone");
+    const bankZone = document.getElementById("bankZone");
+    const questionArEl = document.getElementById("questionAr");
+    const questionEnEl = document.getElementById("questionEn");
+    const meaningEl = document.getElementById("meaning");
+    const exampleEl = document.getElementById("example");
+    const exampleEnEl = document.getElementById("exampleEn");
+    const scoreEl = document.getElementById("score");
+    const progressEl = document.getElementById("progress");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeArabic(str) {
+      return str.replace(/ـ/g, "").replace(/[ً-ٰٟ]/g, "").trim();
+    }
+
+    function createTile(char) {
+      const el = document.createElement("div");
+      el.className = "tile";
+      el.textContent = char;
+      el.draggable = true;
+
+      el.addEventListener("dragstart", () => { draggedTile = el; });
+      el.addEventListener("click", () => {
+        (el.parentElement === bankZone ? dropZone : bankZone).appendChild(el);
+        clearTileStates();
+      });
+      return el;
+    }
+
+    function clearTileStates() {
+      document.querySelectorAll(".tile").forEach(t => t.classList.remove("correct", "wrong"));
+    }
+
+    function setupDropZone(zone) {
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drag-over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        if (draggedTile) {
+          zone.appendChild(draggedTile);
+          draggedTile = null;
+          clearTileStates();
+        }
+      });
+    }
+
+    function loadWord() {
+      const item = WORDS[index];
+      questionArEl.textContent = item.questionAr;
+      questionEnEl.textContent = item.questionEn;
+      meaningEl.textContent = item.meaning;
+      exampleEl.textContent = "مِثالٌ: " + item.example;
+      exampleEnEl.textContent = item.exampleEn;
+      progressEl.textContent = `${index + 1} / ${WORDS.length}`;
+      dropZone.innerHTML = "";
+      bankZone.innerHTML = "";
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "";
+      nextBtn.style.display = "none";
+
+      let mixed = shuffle(item.letters);
+      if (mixed.join("") === item.letters.join("")) mixed = mixed.reverse();
+      mixed.forEach(ch => bankZone.appendChild(createTile(ch)));
+    }
+
+    function speakFallback(word) {
+      if (!("speechSynthesis" in window)) return false;
+      const voices = speechSynthesis.getVoices() || [];
+      const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
+      if (!arVoice) return false;
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.voice = arVoice;
+      utter.lang = arVoice.lang;
+      utter.rate = 0.9;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+      return true;
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const item = WORDS[index];
+      const tiles = [...dropZone.querySelectorAll(".tile")];
+      const attempt = normalizeArabic(tiles.map(t => t.textContent).join(""));
+      const target = normalizeArabic(item.word);
+      clearTileStates();
+
+      if (!tiles.length) {
+        feedbackEl.className = "feedback show info";
+        feedbackEl.textContent = "ضَعِي الحُروفَ في مِنطَقَةِ التَّكوينِ أَوَّلاً.";
+        return;
+      }
+
+      if (attempt === target) {
+        tiles.forEach(t => t.classList.add("correct"));
+        score += 10;
+        scoreEl.textContent = score;
+        feedbackEl.className = "feedback show ok";
+        feedbackEl.textContent = `مُمتازٌ! الكَلِمَةُ الصَّحيحَةُ هِيَ: ${item.word}`;
+        nextBtn.style.display = "inline-block";
+      } else {
+        tiles.forEach(t => t.classList.add("wrong"));
+        feedbackEl.className = "feedback show err";
+        feedbackEl.textContent = "لَيسَت دَقيقَةً بَعدُ. حاوِلي إعادَةَ التَّرتيبِ.";
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      [...dropZone.querySelectorAll(".tile")].forEach(t => bankZone.appendChild(t));
+      clearTileStates();
+      feedbackEl.className = "feedback";
+    });
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      const item = WORDS[index];
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(item.audio);
+      currentAudio.play().catch(() => {
+        if (!speakFallback(item.word)) {
+          feedbackEl.className = "feedback show info";
+          feedbackEl.textContent = `تعذّر تشغيل الملف الصوتي (${item.audio}). تأكدي من وجود مجلد audio وملفات MP3 بجانب index.html على GitHub Pages.`;
+        }
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", loadWord);
+    nextBtn.addEventListener("click", () => { index = (index + 1) % WORDS.length; loadWord(); });
+
+    setupDropZone(dropZone);
+    setupDropZone(bankZone);
+    loadWord();
+  </script>
+</body>
+</html>
