@@ -6,16 +6,16 @@
   <title>المُرتّب السريع — لعبة ترتيب الحروف العربية</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #334155;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --border: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +23,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(160deg, var(--bg), #111827);
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -39,7 +39,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
     }
 
     .header {
@@ -51,7 +51,7 @@
       margin-bottom: 18px;
     }
 
-    h1 { margin: 0; font-size: 1.45rem; }
+    h1 { margin: 0; font-size: 1.45rem; color: var(--text); }
 
     .subtitle {
       margin: 4px 0 0;
@@ -59,10 +59,11 @@
       font-size: 0.92rem;
     }
 
-    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .pill {
       background: var(--card-2);
+      color: var(--text);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
@@ -70,18 +71,15 @@
     }
 
     .prompt-box {
-      background: rgba(15, 23, 42, 0.7);
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 18px;
     }
 
-    .question-ar { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-    .question-en { font-size: 0.95rem; color: #93c5fd; direction: ltr; text-align: left; margin-bottom: 10px; }
-    .meaning { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
-    .example { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
-    .example-en { color: #94a3b8; font-size: 0.88rem; direction: ltr; text-align: left; margin-top: 2px; }
+    .question-ar { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .question-en { font-size: 0.95rem; color: #0369a1; direction: ltr; text-align: left; }
 
     .zone-label {
       font-size: 0.9rem;
@@ -93,7 +91,7 @@
       flex-wrap: wrap;
     }
 
-    .zone-label span[dir="ltr"] { direction: ltr; color: #93c5fd; font-size: 0.84rem; }
+    .zone-label span[dir="ltr"] { direction: ltr; color: #0369a1; font-size: 0.84rem; }
 
     .drop-zone, .bank-zone {
       min-height: 82px;
@@ -108,19 +106,19 @@
     }
 
     .drop-zone {
-      border: 2px dashed rgba(148, 163, 184, 0.45);
-      background: rgba(15, 23, 42, 0.45);
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
     }
 
-    .drop-zone.drag-over { border-color: var(--accent); background: rgba(16, 185, 129, 0.14); }
-    .bank-zone { border: 1px solid var(--border); background: rgba(15, 23, 42, 0.28); }
+    .drop-zone.drag-over { border-color: var(--accent); background: #ecfdf5; }
+    .bank-zone { border: 1px solid var(--border); background: #f1f5f9; }
 
     .tile {
       user-select: none;
       cursor: grab;
-      background: var(--card-2);
+      background: #ffffff;
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid #94a3b8;
       border-radius: 12px;
       min-width: 60px;
       height: 60px;
@@ -131,11 +129,12 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.12s, background 0.15s;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     .tile:active { cursor: grabbing; transform: scale(0.96); }
-    .tile.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent); }
-    .tile.wrong { background: rgba(239, 68, 68, 0.24); border-color: var(--danger); }
+    .tile.correct { background: #dcfce7; border-color: var(--accent); color: #065f46; }
+    .tile.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
 
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -153,12 +152,12 @@
       justify-content: center;
     }
 
-    .btn-primary { background: var(--accent); color: #052e16; }
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-    .btn-secondary { background: var(--card-2); color: var(--text); }
-    .btn-secondary:hover { background: #475569; }
-    .nav-link { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
-    .nav-link:hover { background: rgba(56, 189, 248, 0.28); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .nav-link { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 8px 14px; font-size: 0.9rem; }
+    .nav-link:hover { background: #bae6fd; }
 
     .feedback {
       margin-top: 16px;
@@ -170,9 +169,9 @@
     }
 
     .feedback.show { display: block; }
-    .feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--accent); }
-    .feedback.err { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); }
-    .feedback.info { background: rgba(245, 158, 11, 0.16); border: 1px solid var(--warn); }
+    .feedback.ok { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
+    .feedback.err { background: #fef2f2; border: 1px solid #f87171; color: #991b1b; }
+    .feedback.info { background: #fffbeb; border: 1px solid #fbbf24; color: #92400e; }
   </style>
 </head>
 <body>
@@ -192,9 +191,6 @@
     <div class="prompt-box">
       <div class="question-ar" id="questionAr"></div>
       <div class="question-en" id="questionEn"></div>
-      <div class="meaning" id="meaning"></div>
-      <div class="example" id="example"></div>
-      <div class="example-en" id="exampleEn"></div>
     </div>
 
     <div class="zone-label">
@@ -231,10 +227,7 @@
         ],
         letters: ["مَـ", "كْـ", "تَـ", "بٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني مَكانَ العَمَلِ أوِ الدِّراسَةِ؟",
-        questionEn: "Which word means a place for work or study?",
-        meaning: "المَعنى: مَكتَبٌ (Office / Desk)",
-        example: "أَضَعُ الحاسوبَ عَلَى المَكْتَبِ كُلَّ صَباحٍ.",
-        exampleEn: "Example: I put the computer on the desk every morning."
+        questionEn: "Which word means a place for work or study?"
       },
       {
         word: "قَهْوَةٌ",
@@ -245,10 +238,7 @@
         ],
         letters: ["قَـ", "هْـ", "وَ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَدُلُّ عَلَى مَشروبٍ ساخِنٍ شائِعٍ؟",
-        questionEn: "Which word refers to a common hot drink?",
-        meaning: "المَعنى: قَهوَةٌ (Coffee)",
-        example: "أَشْرَبُ فِنْجانَ قَهْوَةٍ قَبْلَ الاجْتِماعِ.",
-        exampleEn: "Example: I drink a cup of coffee before the meeting."
+        questionEn: "Which word refers to a common hot drink?"
       },
       {
         word: "مَدينَةٌ",
@@ -259,10 +249,7 @@
         ],
         letters: ["مَـ", "دِ", "يـ", "نَـ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني تَجَمُّعاً حَضَرِيّاً كَبيراً؟",
-        questionEn: "Which word means a large urban settlement?",
-        meaning: "المَعنى: مَدينَةٌ (City)",
-        example: "هَذِهِ المَدينَةُ جَميلَةٌ وَهادِئَةٌ.",
-        exampleEn: "Example: This city is beautiful and quiet."
+        questionEn: "Which word means a large urban settlement?"
       },
       {
         word: "رِسالَةٌ",
@@ -273,10 +260,7 @@
         ],
         letters: ["رِ", "سـ", "ا", "لَـ", "ةٌ"],
         questionAr: "ما الكَلِمَةُ الَّتي تَعني نَصّاً يُرسَلُ لِلتَّواصُلِ؟",
-        questionEn: "Which word means a text sent for communication?",
-        meaning: "المَعنى: رِسالَةٌ (Message)",
-        example: "أَرْسَلْتُ رِسالَةً قَصيرَةً إِلى زَميلي.",
-        exampleEn: "Example: I sent a short message to my colleague."
+        questionEn: "Which word means a text sent for communication?"
       }
     ];
 
@@ -289,9 +273,6 @@
     const bankZone = document.getElementById("bankZone");
     const questionArEl = document.getElementById("questionAr");
     const questionEnEl = document.getElementById("questionEn");
-    const meaningEl = document.getElementById("meaning");
-    const exampleEl = document.getElementById("example");
-    const exampleEnEl = document.getElementById("exampleEn");
     const scoreEl = document.getElementById("score");
     const progressEl = document.getElementById("progress");
     const feedbackEl = document.getElementById("feedback");
@@ -346,9 +327,6 @@
       const item = WORDS[index];
       questionArEl.textContent = item.questionAr;
       questionEnEl.textContent = item.questionEn;
-      meaningEl.textContent = item.meaning;
-      exampleEl.textContent = "مِثالٌ: " + item.example;
-      exampleEnEl.textContent = item.exampleEn;
       progressEl.textContent = `${index + 1} / ${WORDS.length}`;
       dropZone.innerHTML = "";
       bankZone.innerHTML = "";
