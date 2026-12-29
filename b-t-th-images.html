@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف الصور والصوت — حروف (ب • ت • ث)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --border: #cbd5e1;
+      --active-bg: #fef3c7;
+      --active-border: #d97706;
+      --active-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .filter-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      cursor: pointer;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+    .card:hover { border-color: #94a3b8; background: #ffffff; }
+    .card.playing {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 14px 28px rgba(5, 150, 105, 0.18);
+    }
+    .word-line {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .syl {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 8px;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .syl.active-syl {
+      transform: scale(1.24) translateY(-3px);
+      background: var(--active-bg);
+      color: var(--active-text);
+      outline: 2px solid var(--active-border);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+    }
+    .meta-en { direction: ltr; font-size: 0.82rem; color: #0369a1; font-weight: 700; }
+    .meta-file { direction: ltr; font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-bar {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stop-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>ملف الصور والصوت — حروف (ب • ت • ث)</h1>
+        <p class="sub">اضغطي على الكلمة أو البطاقة لتشغيل الصوت مع إبراز كل مقطع/حرف متتالياً لتتبع القراءة بسهولة.</p>
+      </div>
+      <div class="status-bar" style="margin:0;">
+        <span id="statusText">جاهز للاستماع (37 ملفاً)</span>
+        <button type="button" class="stop-btn" id="stopBtn">إيقاف (Stop)</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button type="button" class="filter-btn active" data-group="ALL">الكل (37)</button>
+      <button type="button" class="filter-btn" data-group="ب">حرف الباء (ب)</button>
+      <button type="button" class="filter-btn" data-group="ت">حرف التاء (ت)</button>
+      <button type="button" class="filter-btn" data-group="ث">حرف الثاء (ث)</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const ITEMS = [
+  {
+    "file": "_Itq.mp3",
+    "ar": "عِتق",
+    "en": "Itq",
+    "group": "ت",
+    "syls": [
+      "عِـ",
+      "تْـ",
+      "ق"
+    ]
+  },
+  {
+    "file": "Yatima.mp3",
+    "ar": "يَتِيمَة",
+    "en": "Yatima",
+    "group": "ت",
+    "syls": [
+      "يَـ",
+      "تِـ",
+      "يـ",
+      "مَـ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Athaniya.mp3",
+    "ar": "الثّانِيَة",
+    "en": "Athaniya",
+    "group": "ث",
+    "syls": [
+      "الـ",
+      "ثّـ",
+      "ا",
+      "نِـ",
+      "يَـ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Athar.mp3",
+    "ar": "آثار",
+    "en": "Athar",
+    "group": "ث",
+    "syls": [
+      "آ",
+      "ثَـ",
+      "ا",
+      "ر"
+    ]
+  },
+  {
+    "file": "Athath.mp3",
+    "ar": "أَثَاث",
+    "en": "Athath",
+    "group": "ث",
+    "syls": [
+      "أَ",
+      "ثَـ",
+      "ا",
+      "ث"
+    ]
+  },
+  {
+    "file": "Bayd.mp3",
+    "ar": "بَيْض",
+    "en": "Bayd",
+    "group": "ب",
+    "syls": [
+      "بَـ",
+      "يْـ",
+      "ض"
+    ]
+  },
+  {
+    "file": "Bayt.mp3",
+    "ar": "بَيْت",
+    "en": "Bayt",
+    "group": "ب",
+    "syls": [
+      "بَـ",
+      "يْـ",
+      "ت"
+    ]
+  },
+  {
+    "file": "Bint.mp3",
+    "ar": "بِنْت",
+    "en": "Bint",
+    "group": "ب",
+    "syls": [
+      "بِـ",
+      "نْـ",
+      "ت"
+    ]
+  },
+  {
+    "file": "Burtuqal.mp3",
+    "ar": "بُرْتُقَال",
+    "en": "Burtuqal",
+    "group": "ب",
+    "syls": [
+      "بُـ",
+      "رْ",
+      "تُـ",
+      "قَـ",
+      "ا",
+      "ل"
+    ]
+  },
+  {
+    "file": "Buthur.mp3",
+    "ar": "بُثُور",
+    "en": "Buthur",
+    "group": "ب",
+    "syls": [
+      "بُـ",
+      "ثُـ",
+      "و",
+      "ر"
+    ]
+  },
+  {
+    "file": "Ithm.mp3",
+    "ar": "إِثْم",
+    "en": "Ithm",
+    "group": "ث",
+    "syls": [
+      "إِ",
+      "ثْـ",
+      "م"
+    ]
+  },
+  {
+    "file": "Jabal.mp3",
+    "ar": "جَبَل",
+    "en": "Jabal",
+    "group": "ب",
+    "syls": [
+      "جَـ",
+      "بَـ",
+      "ل"
+    ]
+  },
+  {
+    "file": "Yaktub.mp3",
+    "ar": "يَكْتُب",
+    "en": "Yaktub",
+    "group": "ب",
+    "syls": [
+      "يَـ",
+      "كْـ",
+      "تُـ",
+      "ب"
+    ]
+  },
+  {
+    "file": "Tuffah.mp3",
+    "ar": "تُفَّاح",
+    "en": "Tuffah",
+    "group": "ت",
+    "syls": [
+      "تُـ",
+      "فّـ",
+      "ا",
+      "ح"
+    ]
+  },
+  {
+    "file": "Tin.mp3",
+    "ar": "تِين",
+    "en": "Tin",
+    "group": "ت",
+    "syls": [
+      "تِـ",
+      "يـ",
+      "ن"
+    ]
+  },
+  {
+    "file": "Thiran.mp3",
+    "ar": "ثِيرَان",
+    "en": "Thiran",
+    "group": "ث",
+    "syls": [
+      "ثِـ",
+      "يـ",
+      "رَ",
+      "ا",
+      "ن"
+    ]
+  },
+  {
+    "file": "Thuraya.mp3",
+    "ar": "ثُرَيَّا",
+    "en": "Thuraya",
+    "group": "ث",
+    "syls": [
+      "ثُـ",
+      "رَ",
+      "يّـ",
+      "ا"
+    ]
+  },
+  {
+    "file": "Thiqa.mp3",
+    "ar": "ثِقَة",
+    "en": "Thiqa",
+    "group": "ث",
+    "syls": [
+      "ثِـ",
+      "قَـ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Thawra.mp3",
+    "ar": "ثَوْرَة",
+    "en": "Thawra",
+    "group": "ث",
+    "syls": [
+      "ثَـ",
+      "وْ",
+      "رَ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Thawm.mp3",
+    "ar": "ثَوْم",
+    "en": "Thawm",
+    "group": "ث",
+    "syls": [
+      "ثَـ",
+      "وْ",
+      "م"
+    ]
+  },
+  {
+    "file": "Tathaa_ub.mp3",
+    "ar": "تَثَاؤُب",
+    "en": "Tathaa'ub",
+    "group": "ث",
+    "syls": [
+      "تَـ",
+      "ثَـ",
+      "ا",
+      "ؤُ",
+      "ب"
+    ]
+  },
+  {
+    "file": "Tamr.mp3",
+    "ar": "تَمْر",
+    "en": "Tamr",
+    "group": "ت",
+    "syls": [
+      "تَـ",
+      "مْـ",
+      "ر"
+    ]
+  },
+  {
+    "file": "Tabeeb.mp3",
+    "ar": "طَبِيب",
+    "en": "Tabeeb",
+    "group": "ب",
+    "syls": [
+      "طَـ",
+      "بِـ",
+      "يـ",
+      "ب"
+    ]
+  },
+  {
+    "file": "Sawt.mp3",
+    "ar": "صَوْت",
+    "en": "Sawt",
+    "group": "ت",
+    "syls": [
+      "صَـ",
+      "وْ",
+      "ت"
+    ]
+  },
+  {
+    "file": "Sabbura.mp3",
+    "ar": "سَبُّورَة",
+    "en": "Sabbura",
+    "group": "ب",
+    "syls": [
+      "سَـ",
+      "بّـ",
+      "و",
+      "رَ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Mutarabbi_a.mp3",
+    "ar": "مُتَرَبِّعَة",
+    "en": "Mutarabbi'a",
+    "group": "ت",
+    "syls": [
+      "مُـ",
+      "تَـ",
+      "رَ",
+      "بّـ",
+      "عَـ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Mubara.mp3",
+    "ar": "مُبَارَاة",
+    "en": "Mubara",
+    "group": "ب",
+    "syls": [
+      "مُـ",
+      "بَـ",
+      "ا",
+      "رَ",
+      "ا",
+      "ة"
+    ]
+  },
+  {
+    "file": "Mubdi_a.mp3",
+    "ar": "مُبْدِعَة",
+    "en": "Mubdi'a",
+    "group": "ب",
+    "syls": [
+      "مُـ",
+      "بْـ",
+      "دِ",
+      "عَـ",
+      "ة"
+    ]
+  },
+  {
+    "file": "Maftuh.mp3",
+    "ar": "مَفْتُوح",
+    "en": "Maftuh",
+    "group": "ت",
+    "syls": [
+      "مَـ",
+      "فْـ",
+      "تُـ",
+      "و",
+      "ح"
+    ]
+  },
+  {
+    "file": "Maftuh-1.mp3",
+    "ar": "مَفْتُوح (٢)",
+    "en": "Maftuh 2",
+    "group": "ت",
+    "syls": [
+      "مَـ",
+      "فْـ",
+      "تُـ",
+      "و",
+      "ح"
+    ]
+  },
+  {
+    "file": "Maktabi.mp3",
+    "ar": "مَكْتَبِي",
+    "en": "Maktabi",
+    "group": "ت",
+    "syls": [
+      "مَـ",
+      "كْـ",
+      "تَـ",
+      "بِـ",
+      "ي"
+    ]
+  },
+  {
+    "file": "Mibra.mp3",
+    "ar": "مِبْرَاة",
+    "en": "Mibra",
+    "group": "ب",
+    "syls": [
+      "مِـ",
+      "بْـ",
+      "رَ",
+      "ا",
+      "ة"
+    ]
+  },
+  {
+    "file": "Miftah.mp3",
+    "ar": "مِفْتَاح",
+    "en": "Miftah",
+    "group": "ت",
+    "syls": [
+      "مِـ",
+      "فْـ",
+      "تَـ",
+      "ا",
+      "ح"
+    ]
+  },
+  {
+    "file": "Kabid.mp3",
+    "ar": "كَبِد",
+    "en": "Kabid",
+    "group": "ب",
+    "syls": [
+      "كَـ",
+      "بِـ",
+      "د"
+    ]
+  },
+  {
+    "file": "Kamthari.mp3",
+    "ar": "كَمْثَرَى",
+    "en": "Kamthari",
+    "group": "ث",
+    "syls": [
+      "كَـ",
+      "مْـ",
+      "ثَـ",
+      "رَ",
+      "ى"
+    ]
+  },
+  {
+    "file": "La-budda-minh.mp3",
+    "ar": "لا بُدَّ مِنْه",
+    "en": "La budda minh",
+    "group": "ب",
+    "syls": [
+      "لَا",
+      "بُـ",
+      "دّ",
+      "مِـ",
+      "نْـ",
+      "ه"
+    ]
+  },
+  {
+    "file": "Lawn-fatih.mp3",
+    "ar": "لَوْن فَاتِح",
+    "en": "Lawn fatih",
+    "group": "ت",
+    "syls": [
+      "لَـ",
+      "وْ",
+      "ن",
+      "فَـ",
+      "ا",
+      "تِـ",
+      "ح"
+    ]
+  }
+];
+
+    const AUDIO_DIRS = ["./audio/b-t-th/", "./audio/", "./"];
+    let currentFilter = "ALL";
+    let activeAudio = null;
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach(id => clearTimeout(id));
+      timers = [];
+    }
+
+    function stopAll() {
+      clearTimers();
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      document.querySelectorAll(".card.playing").forEach(c => c.classList.remove("playing"));
+      document.querySelectorAll(".syl.active-syl").forEach(s => s.classList.remove("active-syl"));
+      document.getElementById("statusText").textContent = "متوقف";
+    }
+
+    function speakFallback(text) {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      u.rate = 0.85;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+
+    function animateSyllables(cardEl, durationMs) {
+      const syls = [...cardEl.querySelectorAll(".syl")];
+      if (!syls.length) return;
+      const step = Math.max(160, Math.floor(durationMs / syls.length));
+      syls.forEach((el, idx) => {
+        const t = setTimeout(() => {
+          syls.forEach(s => s.classList.remove("active-syl"));
+          el.classList.add("active-syl");
+        }, idx * step);
+        timers.push(t);
+      });
+      const endT = setTimeout(() => {
+        syls.forEach(s => s.classList.remove("active-syl"));
+      }, syls.length * step + 150);
+      timers.push(endT);
+    }
+
+    function playItemAudio(item, cardEl) {
+      stopAll();
+      cardEl.classList.add("playing");
+      document.getElementById("statusText").textContent = `يُشغّل: ${item.ar} (${item.file})`;
+
+      const candidates = AUDIO_DIRS.map(d => d + item.file);
+      let idx = 0;
+
+      const tryNext = () => {
+        if (idx >= candidates.length) {
+          animateSyllables(cardEl, item.syls.length * 360);
+          speakFallback(item.ar);
+          return;
+        }
+        const audio = new Audio(candidates[idx++]);
+        activeAudio = audio;
+        audio.addEventListener("loadedmetadata", () => {
+          const dur = Number.isFinite(audio.duration) && audio.duration > 0
+            ? audio.duration * 1000
+            : item.syls.length * 340;
+          animateSyllables(cardEl, dur);
+        });
+        audio.addEventListener("ended", () => {
+          clearTimers();
+          cardEl.classList.remove("playing");
+          document.querySelectorAll(".syl.active-syl").forEach(s => s.classList.remove("active-syl"));
+          document.getElementById("statusText").textContent = `اكتمل: ${item.ar}`;
+        });
+        audio.play().catch(() => tryNext());
+      };
+
+      tryNext();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      const filtered = currentFilter === "ALL"
+        ? ITEMS
+        : ITEMS.filter(x => x.group === currentFilter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const sylHtml = item.syls.map(s => `<span class="syl">${s}</span>`).join("");
+        card.innerHTML = `
+          <div class="word-line">${sylHtml}</div>
+          <div class="meta-en">${item.en}</div>
+          <div class="meta-file">${item.file}</div>
+          <div class="badge">مجموعة: ${item.group} • اضغط للتتبع</div>
+        `;
+        card.addEventListener("click", () => playItemAudio(item, card));
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.group;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderGrid();
+      });
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", stopAll);
+    renderGrid();
+  </script>
+</body>
+</html>
