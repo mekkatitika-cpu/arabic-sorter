@@ -36,7 +36,7 @@
     }
 
     .shell {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -59,11 +59,7 @@
     .en-sub { direction: ltr; text-align: left; color: var(--dz); font-weight: 700; font-size: 0.92rem; }
     .lead { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
 
-    .track-switch {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .track-switch { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .track-btn {
       cursor: pointer;
@@ -82,12 +78,7 @@
     .track-btn.active.msa { background: var(--accent); color: #fff; border-color: var(--accent); }
     .track-btn.active.dz { background: var(--dz); color: #fff; border-color: var(--dz); }
 
-    .levels-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 18px 0 14px;
-    }
+    .levels-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 14px; }
 
     .level-pill {
       cursor: pointer;
@@ -100,22 +91,16 @@
       font-weight: 700;
     }
 
-    .level-pill.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
+    .level-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
     .layout {
       display: grid;
-      grid-template-columns: 290px 1fr;
+      grid-template-columns: 295px 1fr;
       gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
 
     .sidebar {
       background: #f8fafc;
@@ -171,36 +156,66 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
       margin: 14px 0 18px;
     }
 
     .mini-card {
+      cursor: pointer;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
       text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      user-select: none;
     }
 
-    .mini-glyph { font-size: 1.85rem; font-weight: 800; }
-    .mini-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .mini-card:hover { border-color: #94a3b8; background: #ffffff; }
+
+    .mini-card.popping {
+      transform: scale(1.12) translateY(-4px);
+      border-color: var(--accent);
+      background: #ecfdf5;
+      box-shadow: 0 14px 28px rgba(5, 150, 105, 0.22);
+    }
+
+    .dz-mode .mini-card.popping {
+      border-color: var(--dz);
+      background: var(--dz-bg);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.22);
+    }
+
+    .mini-glyph {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      transition: transform 0.18s ease;
+    }
+
+    .mini-card.popping .mini-glyph { transform: scale(1.14); }
+    .mini-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
     .mini-en { font-size: 0.74rem; color: var(--dz); direction: ltr; margin-top: 2px; }
 
-    .audio-btn {
+    .audio-tag {
       margin-top: 8px;
-      cursor: pointer;
-      border: 1px solid var(--border);
+      display: inline-block;
       background: #ffffff;
-      color: var(--text);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
       font-weight: 700;
+      color: var(--text);
     }
 
-    .audio-btn:hover { background: var(--card-2); }
+    .audio-status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      min-height: 1.2em;
+    }
 
     .exercise-box {
       background: #f8fafc;
@@ -213,12 +228,7 @@
     .q-ar { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
     .q-en { direction: ltr; text-align: left; color: var(--dz); font-size: 0.85rem; margin-bottom: 12px; }
 
-    .options {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .options { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 
     .opt-btn {
       cursor: pointer;
@@ -276,7 +286,7 @@
       <div>
         <h1>أكاديمية العربية — مستويات الفصحى والدارجة</h1>
         <div class="en-sub">Arabic Academy — MSA &amp; Algerian Darija Levels</div>
-        <p class="lead">اختاري المسار والمستوى، ثم ادرسي الدرس واختبري نفسك في التمرين الفوري — Choose track &amp; level</p>
+        <p class="lead">اضغطي على الحرف ليبرز ويُسمع اسمه في نفس الوقت — Tap any letter to pop &amp; hear its name</p>
       </div>
       <div class="track-switch">
         <button type="button" class="track-btn active msa" data-track="msa">
@@ -302,11 +312,42 @@
     </div>
 
     <div class="note">
-      <strong>ملاحظة للرفع على GitHub Pages:</strong> ضعي هذا الملف باسم <code>index.html</code> (أو <code>academy.html</code>) في جذر المستودع، وارفعي ملفات الصوت المقابلة في <code>./audio/</code> (أو الجذر) بنفس الأسماء المحددة في كل درس؛ وإذا لم يوجد ملف صوتي فسيعمل النطق الصوتي الاحتياطي للمتصفح عند الإمكان.
+      <strong>ملاحظة الصوت:</strong> عند الضغط على أي حرف يبرز بصرياً ويُشغّل ملف الصوت المرفق إن وُجد (مثل <code>./audio/letters/baa.mp3</code>) مع بديل تلقائي لنطق اسم الحرف عبر المتصفح.
     </div>
   </div>
 
   <script>
+    const ALL_LETTERS = [
+      { glyph: "أ", sub: "ألف / همزة", en: "Alif", speak: "ألف", audio: "./audio/letters/alif.mp3" },
+      { glyph: "ب", sub: "باء", en: "Baa", speak: "باء", audio: "./audio/letters/baa.mp3" },
+      { glyph: "ت", sub: "تاء", en: "Taa", speak: "تاء", audio: "./audio/letters/taa.mp3" },
+      { glyph: "ث", sub: "ثاء", en: "Thaa", speak: "ثاء", audio: "./audio/letters/thaa.mp3" },
+      { glyph: "ج", sub: "جيم", en: "Jeem", speak: "جيم", audio: "./audio/letters/jeem.mp3" },
+      { glyph: "ح", sub: "حاء", en: "Haa", speak: "حاء", audio: "./audio/letters/haa.mp3" },
+      { glyph: "خ", sub: "خاء", en: "Khaa", speak: "خاء", audio: "./audio/letters/khaa.mp3" },
+      { glyph: "د", sub: "دال", en: "Daal", speak: "دال", audio: "./audio/letters/daal.mp3" },
+      { glyph: "ذ", sub: "ذال", en: "Thaal", speak: "ذال", audio: "./audio/letters/thaal.mp3" },
+      { glyph: "ر", sub: "راء", en: "Raa", speak: "راء", audio: "./audio/letters/raa.mp3" },
+      { glyph: "ز", sub: "زاي", en: "Zaay", speak: "زاي", audio: "./audio/letters/zaay.mp3" },
+      { glyph: "س", sub: "سين", en: "Seen", speak: "سين", audio: "./audio/letters/seen.mp3" },
+      { glyph: "ش", sub: "شين", en: "Sheen", speak: "شين", audio: "./audio/letters/sheen.mp3" },
+      { glyph: "ص", sub: "صاد", en: "Saad", speak: "صاد", audio: "./audio/letters/saad.mp3" },
+      { glyph: "ض", sub: "ضاد", en: "Daad", speak: "ضاد", audio: "./audio/letters/daad.mp3" },
+      { glyph: "ط", sub: "طاء", en: "Taa (emphatic)", speak: "طاء", audio: "./audio/letters/taa_emph.mp3" },
+      { glyph: "ظ", sub: "ظاء", en: "Dhaa", speak: "ظاء", audio: "./audio/letters/dhaa.mp3" },
+      { glyph: "ع", sub: "عين", en: "Ayn", speak: "عين", audio: "./audio/letters/ayn.mp3" },
+      { glyph: "غ", sub: "غين", en: "Ghayn", speak: "غين", audio: "./audio/letters/ghayn.mp3" },
+      { glyph: "ف", sub: "فاء", en: "Faa", speak: "فاء", audio: "./audio/letters/faa.mp3" },
+      { glyph: "ق", sub: "قاف", en: "Qaaf", speak: "قاف", audio: "./audio/letters/qaaf.mp3" },
+      { glyph: "ك", sub: "كاف", en: "Kaaf", speak: "كاف", audio: "./audio/letters/kaaf.mp3" },
+      { glyph: "ل", sub: "لام", en: "Laam", speak: "لام", audio: "./audio/letters/laam.mp3" },
+      { glyph: "م", sub: "ميم", en: "Meem", speak: "ميم", audio: "./audio/letters/meem.mp3" },
+      { glyph: "ن", sub: "نون", en: "Noon", speak: "نون", audio: "./audio/letters/noon.mp3" },
+      { glyph: "هـ", sub: "هاء", en: "Haa (soft)", speak: "هاء", audio: "./audio/letters/haa_soft.mp3" },
+      { glyph: "و", sub: "واو", en: "Waaw", speak: "واو", audio: "./audio/letters/waaw.mp3" },
+      { glyph: "ي", sub: "ياء", en: "Yaa", speak: "ياء", audio: "./audio/letters/yaa.mp3" }
+    ];
+
     const CURRICULUM = {
       msa: {
         labelAr: "الفصحى",
@@ -317,11 +358,24 @@
             titleEn: "Level 1: Letters & Vowels",
             lessons: [
               {
+                id: "letters-intro",
+                titleAr: "الدرس 1: تقديم الحروف وأسماؤها",
+                titleEn: "Lesson 1: Letters & Names",
+                summary: "اضغطي على أي حرف ليبرز ويُسمع اسمه في نفس الوقت (قبل الانتقال إلى الحركات والمدود).",
+                cards: ALL_LETTERS,
+                exercise: {
+                  qAr: "ما الحرف الذي يبرز بصوت «باء»؟",
+                  qEn: "Which letter is named 'Baa'?",
+                  options: ["ب", "ت", "ث", "ج"],
+                  answer: "ب",
+                  feedback: "أحسنتِ! حرف الباء (ب)."
+                }
+              },
+              {
                 id: "vowels",
-                titleAr: "التمهيد: الحركات والمدود",
-                titleEn: "Intro: Short & Long Vowels",
-                summary: "الفتحة والضمة والكسرة والسكون أساس قراءة الحروف قبل وصلها.",
-                audioPrefix: "./",
+                titleAr: "الدرس 2: الحركات والمدود",
+                titleEn: "Lesson 2: Short & Long Vowels",
+                summary: "الفتحة والضمة والكسرة والسكون أساس قراءة الحروف بعد التعرّف على أسمائها.",
                 cards: [
                   { glyph: "ـَ", sub: "فتحة (a)", en: "Fatha", speak: "فتحة" },
                   { glyph: "ـُ", sub: "ضمة (u)", en: "Damma", speak: "ضمة" },
@@ -333,53 +387,42 @@
                   qEn: "Which diacritic marks a short open 'a' sound?",
                   options: ["ـَ", "ـُ", "ـِ", "ـْ"],
                   answer: "ـَ",
-                  feedback: "أحسنتِ! الفتحة (ـَ) تعطي صوتاً قصيراً مفتوحاً."
+                  feedback: "أحسنتِ! الفتحة (ـَ)."
                 }
               },
               {
                 id: "b-t-th",
-                titleAr: "المجموعة 1: ب • ت • ث",
-                titleEn: "Group 1: Baa, Taa, Thaa",
+                titleAr: "الدرس 3: ب • ت • ث",
+                titleEn: "Lesson 3: Baa, Taa, Thaa",
                 summary: "نفس الشكل الأساسي؛ الفرق في مكان النقاط وعددها.",
-                audioPrefix: "./",
-                cards: [
-                  { glyph: "ب", sub: "نقطة تحت", en: "Baa", speak: "باء" },
-                  { glyph: "ت", sub: "نقطتان فوق", en: "Taa", speak: "تاء" },
-                  { glyph: "ث", sub: "ثلاث نقاط فوق", en: "Thaa", speak: "ثاء" }
-                ],
+                cards: ALL_LETTERS.slice(1, 4),
                 exercise: {
                   qAr: "اختاري الحرف الذي يحتوي على ثلاث نقاط فوقه:",
                   qEn: "Pick the letter with three dots above:",
                   options: ["ب", "ت", "ث"],
                   answer: "ث",
-                  feedback: "ممتاز! الثاء (ث) بثلاث نقاط فوق."
+                  feedback: "ممتاز! الثاء (ث)."
                 }
               },
               {
                 id: "j-h-kh",
-                titleAr: "المجموعة 2: ج • ح • خ",
-                titleEn: "Group 2: Jeem, Haa, Khaa",
-                summary: "نبدأ بـ (ج، ح، خ) مع التركيز على الفرق بين الحاء الصافية والخاء الخشنة.",
-                audioPrefix: "./",
-                cards: [
-                  { glyph: "ج", sub: "نقطة في الوسط", en: "Jeem", speak: "جيم" },
-                  { glyph: "ح", sub: "بلا نقاط (حلقي)", en: "Haa", speak: "حاء" },
-                  { glyph: "خ", sub: "نقطة فوق (خشن)", en: "Khaa", speak: "خاء" }
-                ],
+                titleAr: "الدرس 4: ج • ح • خ",
+                titleEn: "Lesson 4: Jeem, Haa, Khaa",
+                summary: "التركيز على الفرق بين الحاء الصافية والخاء الخشنة.",
+                cards: ALL_LETTERS.slice(4, 7),
                 exercise: {
                   qAr: "أيّ حرف يُنطق من الحلق دون نقاط؟",
                   qEn: "Which throat letter has no dots?",
                   options: ["ج", "ح", "خ"],
                   answer: "ح",
-                  feedback: "صحيح! الحاء (ح) بلا نقاط."
+                  feedback: "صحيح! الحاء (ح)."
                 }
               },
               {
                 id: "alif-hamza",
-                titleAr: "الوحدة الأخيرة: الألف والهمزات",
-                titleEn: "Final Unit: Alif & Hamza",
-                summary: "نُرجئ الهمزة وأشكالها إلى الأخير بعد إتقان وصل الحروف وكتابتها.",
-                audioPrefix: "./",
+                titleAr: "الدرس الأخير: الألف والهمزات",
+                titleEn: "Final Lesson: Alif & Hamza",
+                summary: "نُرجئ الهمزة وأشكالها إلى الأخير بعد إتقان وصل الحروف.",
                 cards: [
                   { glyph: "أ / إ", sub: "همزة فوق/تحت الألف", en: "Alif Hamza", speak: "همزة" },
                   { glyph: "ؤ", sub: "همزة على واو", en: "Hamza on Waw", speak: "همزة على واو" },
@@ -390,7 +433,7 @@
                   qEn: "Which form shows Hamza below Alif?",
                   options: ["أ", "إ", "ؤ"],
                   answer: "إ",
-                  feedback: "أحسنتِ! الهمزة المكسورة تُكتب تحت الألف (إ)."
+                  feedback: "أحسنتِ! (إ)."
                 }
               }
             ]
@@ -405,7 +448,6 @@
                 titleAr: "المُرتّب السريع (تمرين تفاعلي)",
                 titleEn: "Word Sorter Exercise",
                 summary: "رتّبي المقاطع لتكوين كلمات فصيحة شائعة.",
-                audioPrefix: "./",
                 cards: [
                   { glyph: "مَكْتَبٌ", sub: "مكتب", en: "Office / Desk", speak: "مكتب" },
                   { glyph: "قَهْوَةٌ", sub: "قهوة", en: "Coffee", speak: "قهوة" },
@@ -431,7 +473,6 @@
                 titleAr: "التمييز بين الحروف المفخّمة",
                 titleEn: "Emphatic Contrast",
                 summary: "تدريب سمعي على ط، ظ، ض، ص، ع، غ.",
-                audioPrefix: "./",
                 cards: [
                   { glyph: "طَبِيبٌ", sub: "ط", en: "Doctor", speak: "طبيب" },
                   { glyph: "ظَهْرٌ", sub: "ظ", en: "Back / Noon", speak: "ظهر" },
@@ -462,7 +503,6 @@
                 titleAr: "التحية والسؤال عن الحال",
                 titleEn: "Greetings & How are you?",
                 summary: "عبارات يومية أساسية في الدارجة الجزائرية.",
-                audioPrefix: "./audio/dz/",
                 cards: [
                   { glyph: "السلام عليكم", sub: "تحية عامة", en: "Peace be upon you", speak: "السلام عليكم" },
                   { glyph: "واش راك؟", sub: "للمذكر", en: "How are you? (m)", speak: "واش راك" },
@@ -475,50 +515,6 @@
                   answer: "واش راكي؟",
                   feedback: "صحيح! «واش راكي؟» للمؤنث."
                 }
-              },
-              {
-                id: "numbers-dz",
-                titleAr: "الأرقام والكميات الشائعة",
-                titleEn: "Numbers & Quantities",
-                summary: "كلمات مستعملة بكثرة في السوق والحياة اليومية.",
-                audioPrefix: "./audio/dz/",
-                cards: [
-                  { glyph: "بزاف", sub: "كثير / جداً", en: "A lot / Very", speak: "بزاف" },
-                  { glyph: "شوية", sub: "قليل", en: "A little", speak: "شوية" },
-                  { glyph: "واحد", sub: "1", en: "One", speak: "واحد" }
-                ],
-                exercise: {
-                  qAr: "ما معنى «بزاف»؟",
-                  qEn: "What does 'bzzaf' mean?",
-                  options: ["قليل", "كثير / جداً", "غداً"],
-                  answer: "كثير / جداً",
-                  feedback: "ممتاز! «بزاف» تعني كثيراً أو جداً."
-                }
-              }
-            ]
-          },
-          {
-            id: "dz-2",
-            titleAr: "المستوى 2: الحياة اليومية والقهوة",
-            titleEn: "Level 2: Daily Life & Café",
-            lessons: [
-              {
-                id: "cafe-dz",
-                titleAr: "في المقهى والشارع",
-                titleEn: "At the Café & Street",
-                summary: "طلبات بسيطة ومفردات شائعة.",
-                audioPrefix: "./audio/dz/",
-                cards: [
-                  { glyph: "قهوة كحلة", sub: "قهوة سوداء", en: "Black coffee", speak: "قهوة كحلة" },
-                  { glyph: "بالاك", sub: "ربما / انتبه", en: "Maybe / Watch out", speak: "بالاك" }
-                ],
-                exercise: {
-                  qAr: "ما معنى «قهوة كحلة»؟",
-                  qEn: "What is 'qahwa kahla'?",
-                  options: ["قهوة بالحليب", "قهوة سوداء", "شاي بالنعناع"],
-                  answer: "قهوة سوداء",
-                  feedback: "صحيح! «كحلة» تعني سوداء."
-                }
               }
             ]
           }
@@ -526,30 +522,44 @@
       }
     };
 
-    let track = "msa";
-    let levelIdx = 0;
-    let lessonIdx = 0;
-    let selectedOption = null;
-
+    let track = "msa", levelIdx = 0, lessonIdx = 0, selectedOption = null, activeAudio = null;
     const shell = document.getElementById("shell");
     const levelsBar = document.getElementById("levelsBar");
     const lessonsList = document.getElementById("lessonsList");
     const lessonPanel = document.getElementById("lessonPanel");
 
-    function speakText(text) {
+    function speakFallback(text) {
       if (!("speechSynthesis" in window)) return;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "ar-SA";
-      utter.rate = 0.9;
+      const voices = speechSynthesis.getVoices() || [];
+      const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
+      const u = new SpeechSynthesisUtterance(text);
+      if (arVoice) { u.voice = arVoice; u.lang = arVoice.lang; } else { u.lang = "ar-SA"; }
+      u.rate = 0.88;
       speechSynthesis.cancel();
-      speechSynthesis.speak(utter);
+      speechSynthesis.speak(u);
+    }
+
+    function triggerPopAndSound(cardEl, cardData) {
+      document.querySelectorAll(".mini-card.popping").forEach(el => el.classList.remove("popping"));
+      void cardEl.offsetWidth;
+      cardEl.classList.add("popping");
+      setTimeout(() => cardEl.classList.remove("popping"), 450);
+
+      const statusEl = document.getElementById("audioStatus");
+      if (statusEl) statusEl.textContent = `يُسمع الآن: ${cardData.speak} (${cardData.en})`;
+
+      if (cardData.audio) {
+        if (activeAudio) activeAudio.pause();
+        activeAudio = new Audio(cardData.audio);
+        activeAudio.play().catch(() => speakFallback(cardData.speak));
+      } else {
+        speakFallback(cardData.speak);
+      }
     }
 
     function renderAll() {
       shell.classList.toggle("dz-mode", track === "dz");
-      document.querySelectorAll(".track-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.track === track);
-      });
+      document.querySelectorAll(".track-btn").forEach(b => b.classList.toggle("active", b.dataset.track === track));
 
       const currentTrack = CURRICULUM[track];
       levelsBar.innerHTML = "";
@@ -558,12 +568,7 @@
         btn.type = "button";
         btn.className = "level-pill" + (i === levelIdx ? " active" : "");
         btn.textContent = lvl.titleAr;
-        btn.addEventListener("click", () => {
-          levelIdx = i;
-          lessonIdx = 0;
-          selectedOption = null;
-          renderAll();
-        });
+        btn.addEventListener("click", () => { levelIdx = i; lessonIdx = 0; selectedOption = null; renderAll(); });
         levelsBar.appendChild(btn);
       });
 
@@ -574,11 +579,7 @@
         btn.type = "button";
         btn.className = "lesson-item" + (i === lessonIdx ? " active" : "");
         btn.innerHTML = `${lsn.titleAr}<span class="en">${lsn.titleEn}</span>`;
-        btn.addEventListener("click", () => {
-          lessonIdx = i;
-          selectedOption = null;
-          renderAll();
-        });
+        btn.addEventListener("click", () => { lessonIdx = i; selectedOption = null; renderAll(); });
         lessonsList.appendChild(btn);
       });
 
@@ -591,7 +592,8 @@
           </div>
           <span class="badge">${currentTrack.labelAr} • ${currentLevel.titleEn.split(":")[0]}</span>
         </div>
-        <p style="color:#475569;margin:0 0 12px;line-height:1.65;">${lesson.summary}</p>
+        <p style="color:#475569;margin:0 0 8px;line-height:1.65;">${lesson.summary}</p>
+        <div class="audio-status" id="audioStatus"></div>
         <div class="cards-grid" id="cardsGrid"></div>
         <div class="exercise-box">
           <div class="q-ar">${lesson.exercise.qAr}</div>
@@ -612,9 +614,9 @@
           <div class="mini-glyph">${c.glyph}</div>
           <div class="mini-sub">${c.sub}</div>
           <div class="mini-en">${c.en}</div>
-          <button type="button" class="audio-btn">استماع (Listen)</button>
+          <div class="audio-tag">اضغط للنطق • Tap</div>
         `;
-        card.querySelector(".audio-btn").addEventListener("click", () => speakText(c.speak));
+        card.addEventListener("click", () => triggerPopAndSound(card, c));
         cardsGrid.appendChild(card);
       });
 
@@ -650,11 +652,7 @@
 
     document.querySelectorAll(".track-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        track = btn.dataset.track;
-        levelIdx = 0;
-        lessonIdx = 0;
-        selectedOption = null;
-        renderAll();
+        track = btn.dataset.track; levelIdx = 0; lessonIdx = 0; selectedOption = null; renderAll();
       });
     });
 
