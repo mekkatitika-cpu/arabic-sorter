@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية العربية — النسخة المجمعة</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; }
+    .lesson-panel { display: none; }
+    .lesson-panel.active { display: block; }
+    .makharij-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .makharij-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .letter-main { font-size: 2.6rem; font-weight: 800; }
+    .letter-name { color: var(--accent); font-weight: 700; }
+    .letter-makhraj { font-size: 0.82rem; color: var(--muted); margin: 6px 0 10px; }
+    .forms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      font-size: 1.25rem;
+    }
+    .forms small { display: block; font-size: 0.7rem; color: var(--muted); }
+    .word-img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    .word-letters {
+      font-size: 1.9rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+    }
+    .char-span {
+      padding: 0 3px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .char-span.active {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.22);
+    }
+    .hint { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>أكاديمية العربية — النسخة المجمعة</strong>
+    <div class="tabs">
+      <button class="tab-btn active" data-target="l1">الدرس 1: كل الحروف والمخارج</button>
+      <button class="tab-btn" data-target="l3">الدرس 3: ب • ت • ث (صور وصوت)</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="l1" class="lesson-panel active">
+      <h2>الدرس 1: تقديم الحروف، مخارجها، وأشكال كتابتها</h2>
+      <p class="hint">اضغط على أي بطاقة لسماع اسم الحرف.</p>
+      <div class="makharij-box">
+        <img src="./images/letters/makharij.png" alt="أماكن الحروف في الفم"
+             onerror="this.replaceWith(Object.assign(document.createElement('p'), {textContent: 'ضعي صورة مخارج الحروف في المسار ./images/letters/makharij.png'}))">
+      </div>
+      <div id="lettersGrid" class="grid"></div>
+    </section>
+
+    <section id="l3" class="lesson-panel">
+      <h2>الدرس 3: ب • ت • ث — بطاقات الكلمات والصور</h2>
+      <p class="hint">اضغط على الصورة أو الكلمة للاستماع مع إبراز الحروف تباعاً.</p>
+      <div id="wordsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const LETTERS = [
+      { char: "أ", name: "ألف", makhraj: "أقصى الحلق", init: "أ", mid: "ـأ", end: "ـأ" },
+      { char: "ب", name: "باء", makhraj: "الشفتان", init: "بـ", mid: "ـبـ", end: "ـب" },
+      { char: "ت", name: "تاء", makhraj: "طرف اللسان مع أصول الثنايا العليا", init: "تـ", mid: "ـتـ", end: "ـت" },
+      { char: "ث", name: "ثاء", makhraj: "طرف اللسان مع أطراف الثنايا العليا", init: "ثـ", mid: "ـثـ", end: "ـث" },
+      { char: "ج", name: "جيم", makhraj: "وسط اللسان", init: "جـ", mid: "ـجـ", end: "ـج" },
+      { char: "ح", name: "حاء", makhraj: "وسط الحلق", init: "حـ", mid: "ـحـ", end: "ـح" },
+      { char: "خ", name: "خاء", makhraj: "أدنى الحلق", init: "خـ", mid: "ـخـ", end: "ـخ" },
+      { char: "د", name: "دال", makhraj: "طرف اللسان مع أصول الثنايا العليا", init: "د", mid: "ـد", end: "ـد" },
+      { char: "ذ", name: "ذال", makhraj: "طرف اللسان مع أطراف الثنايا العليا", init: "ذ", mid: "ـذ", end: "ـذ" },
+      { char: "ر", name: "راء", makhraj: "طرف اللسان", init: "ر", mid: "ـر", end: "ـر" },
+      { char: "ز", name: "زاي", makhraj: "طرف اللسان فوق الثنايا السفلى", init: "ز", mid: "ـز", end: "ـز" },
+      { char: "س", name: "سين", makhraj: "طرف اللسان فوق الثنايا السفلى", init: "سـ", mid: "ـسـ", end: "ـس" },
+      { char: "ش", name: "شين", makhraj: "وسط اللسان", init: "شـ", mid: "ـشـ", end: "ـش" },
+      { char: "ص", name: "صاد", makhraj: "طرف اللسان (مفخم)", init: "صـ", mid: "ـصـ", end: "ـص" },
+      { char: "ض", name: "ضاد", makhraj: "حافة اللسان مع الأضراس العليا", init: "ضـ", mid: "ـضـ", end: "ـض" },
+      { char: "ط", name: "طاء", makhraj: "طرف اللسان (مفخم)", init: "طـ", mid: "ـطـ", end: "ـط" },
+      { char: "ظ", name: "ظاء", makhraj: "طرف اللسان مع أطراف الثنايا (مفخم)", init: "ظـ", mid: "ـظـ", end: "ـظ" },
+      { char: "ع", name: "عين", makhraj: "وسط الحلق", init: "عـ", mid: "ـعـ", end: "ـع" },
+      { char: "غ", name: "غين", makhraj: "أدنى الحلق", init: "غـ", mid: "ـغـ", end: "ـغ" },
+      { char: "ف", name: "فاء", makhraj: "باطن الشفة السفلى مع الثنايا العليا", init: "فـ", mid: "ـفـ", end: "ـف" },
+      { char: "ق", name: "قاف", makhraj: "أقصى اللسان (مفخم)", init: "قـ", mid: "ـقـ", end: "ـق" },
+      { char: "ك", name: "كاف", makhraj: "أقصى اللسان", init: "كـ", mid: "ـكـ", end: "ـك" },
+      { char: "ل", name: "لام", makhraj: "أدنى حافة اللسان", init: "لـ", mid: "ـلـ", end: "ـل" },
+      { char: "م", name: "ميم", makhraj: "الشفتان", init: "مـ", mid: "ـمـ", end: "ـم" },
+      { char: "ن", name: "نون", makhraj: "طرف اللسان", init: "نـ", mid: "ـنـ", end: "ـن" },
+      { char: "هـ", name: "هاء", makhraj: "أقصى الحلق", init: "هـ", mid: "ـهـ", end: "ـه" },
+      { char: "و", name: "واو", makhraj: "الشفتان", init: "و", mid: "ـو", end: "ـو" },
+      { char: "ي", name: "ياء", makhraj: "وسط اللسان", init: "يـ", mid: "ـيـ", end: "ـي" }
+    ];
+
+    const WORDS_L3 = [
+      { word: "بَيْض", img: "./images/words/bayd.jpg", audio: "./audio/words/bayd.mp3" },
+      { word: "بِنْت", img: "./images/words/bint.jpg", audio: "./audio/words/bint.mp3" },
+      { word: "بُرْتُقَال", img: "./images/words/burtuqal.jpg", audio: "./audio/words/burtuqal.mp3" },
+      { word: "تَمْر", img: "./images/words/tamr.jpg", audio: "./audio/words/tamr.mp3" },
+      { word: "تِين", img: "./images/words/teen.jpg", audio: "./audio/words/teen.mp3" },
+      { word: "مِفْتَاح", img: "./images/words/miftah.jpg", audio: "./audio/words/miftah.mp3" },
+      { word: "ثَوْم", img: "./images/words/thoom.jpg", audio: "./audio/words/thoom.mp3" },
+      { word: "ثِقَة", img: "./images/words/thiqa.jpg", audio: "./audio/words/thiqa.mp3" },
+      { word: "أَثَاث", img: "./images/words/athath.jpg", audio: "./audio/words/athath.mp3" }
+    ];
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    function splitWithHarakaat(word) {
+      return word.match(/[\u0621-\u064A][\u064B-\u0652]*/g) || [...word];
+    }
+
+    function fallbackSvg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140"><rect width="100%" height="100%" fill="#ccfbf1"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="28" fill="#0f766e" font-family="sans-serif">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    document.getElementById("lettersGrid").innerHTML = LETTERS.map(l => `
+      <div class="card" onclick="speakText('${l.name}')">
+        <div class="letter-main">${l.char}</div>
+        <div class="letter-name">${l.name}</div>
+        <div class="letter-makhraj">${l.makhraj}</div>
+        <div class="forms">
+          <div><small>أول</small>${l.init}</div>
+          <div><small>وسط</small>${l.mid}</div>
+          <div><small>آخر</small>${l.end}</div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("wordsGrid").innerHTML = WORDS_L3.map((w, idx) => {
+      const parts = splitWithHarakaat(w.word);
+      const spans = parts.map((ch, i) => `<span class="char-span" id="w${idx}-c${i}">${ch}</span>`).join("");
+      return `
+        <div class="card" onclick="playWord(${idx}, '${w.word}', '${w.audio}', ${parts.length})">
+          <img class="word-img" src="${w.img}" alt="${w.word}" onerror="this.src=fallbackSvg('${w.word}')">
+          <div class="word-letters">${spans}</div>
+        </div>
+      `;
+    }).join("");
+
+    function playWord(idx, word, audioUrl, count) {
+      document.querySelectorAll(".char-span.active").forEach(el => el.classList.remove("active"));
+      const audio = new Audio(audioUrl);
+      audio.play().catch(() => speakText(word));
+
+      const step = 360;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          document.querySelectorAll("#wordsGrid .char-span.active").forEach(el => el.classList.remove("active"));
+          const el = document.getElementById(`w${idx}-c${i}`);
+          if (el) el.classList.add("active");
+        }, i * step);
+      }
+      setTimeout(() => {
+        document.querySelectorAll("#wordsGrid .char-span.active").forEach(el => el.classList.remove("active"));
+      }, count * step + 400);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".lesson-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
