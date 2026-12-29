@@ -17,9 +17,7 @@
       --warn: #d97706;
       --border: #cbd5e1;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -31,17 +29,15 @@
       align-items: center;
       padding: 20px;
     }
-
     .app {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
       box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
     }
-
     .header {
       display: flex;
       justify-content: space-between;
@@ -50,29 +46,18 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-
-    h1 { margin: 0; font-size: 1.45rem; color: var(--text); }
-    .title-en { font-size: 0.9rem; color: #0369a1; font-weight: 600; direction: ltr; text-align: left; }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
+    h1 { margin: 0; font-size: 1.45rem; }
+    .title-en { font-size: 0.9rem; color: #0369a1; font-weight: 700; direction: ltr; text-align: left; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
     .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-
     .pill {
       background: var(--card-2);
-      color: var(--text);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
       border: 1px solid var(--border);
     }
-
     .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
-
     a.nav-link {
       text-decoration: none;
       background: #e0f2fe;
@@ -85,10 +70,8 @@
       text-align: center;
       line-height: 1.25;
     }
-
     a.nav-link:hover { background: #bae6fd; }
     a.nav-link .en { display: block; font-size: 0.74rem; direction: ltr; }
-
     .prompt-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -96,10 +79,8 @@
       padding: 16px;
       margin-bottom: 18px;
     }
-
-    .question-ar { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .question-ar { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
     .question-en { font-size: 0.95rem; color: #0369a1; direction: ltr; text-align: left; }
-
     .zone-label {
       font-size: 0.9rem;
       color: var(--muted);
@@ -109,9 +90,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .zone-label span[dir="ltr"] { direction: ltr; color: #0369a1; font-size: 0.84rem; }
-
     .drop-zone, .bank-zone {
       min-height: 82px;
       border-radius: 14px;
@@ -121,22 +100,14 @@
       gap: 10px;
       align-items: center;
       margin-bottom: 16px;
-      transition: border-color 0.2s, background 0.2s;
     }
-
-    .drop-zone {
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
-    }
-
+    .drop-zone { border: 2px dashed #94a3b8; background: #f8fafc; }
     .drop-zone.drag-over { border-color: var(--accent); background: #ecfdf5; }
     .bank-zone { border: 1px solid var(--border); background: #f1f5f9; }
-
     .tile {
       user-select: none;
       cursor: grab;
       background: #ffffff;
-      color: var(--text);
       border: 1px solid #94a3b8;
       border-radius: 12px;
       min-width: 60px;
@@ -147,16 +118,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s, background 0.15s;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
-
-    .tile:active { cursor: grabbing; transform: scale(0.96); }
     .tile.correct { background: #dcfce7; border-color: var(--accent); color: #065f46; }
     .tile.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
     button {
       cursor: pointer;
       border: none;
@@ -164,14 +130,9 @@
       padding: 11px 18px;
       font-size: 0.95rem;
       font-weight: 600;
-      transition: background 0.15s, opacity 0.15s;
     }
-
     .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-secondary:hover { background: #cbd5e1; }
-
     .feedback {
       margin-top: 16px;
       padding: 14px 16px;
@@ -180,7 +141,6 @@
       display: none;
       line-height: 1.7;
     }
-
     .feedback.show { display: block; }
     .feedback.ok { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
     .feedback.err { background: #fef2f2; border: 1px solid #f87171; color: #991b1b; }
@@ -199,6 +159,7 @@
         <div class="pill">النِّقاطُ (Score): <span id="score">0</span></div>
         <div class="pill">الكَلِمَةُ (Word): <span id="progress">1 / 4</span></div>
         <div class="nav-group">
+          <a class="nav-link" href="./academy.html">الأكاديمية<span class="en">Academy</span></a>
           <a class="nav-link" href="./letters.html">دليل الحروف<span class="en">Letters Guide</span></a>
           <a class="nav-link" href="./dictation.html">الإملاء الذكي<span class="en">Smart Dictation</span></a>
         </div>
@@ -235,198 +196,82 @@
 
   <script>
     const WORDS = [
-      {
-        word: "مَكْتَبٌ",
-        audioCandidates: [
-          "./maktab.mp3",
-          "./Maktab%D9%85%D9%8E%D9%83%D9%92%D8%AA%D9%8E%D8%A8.mp3",
-          "./Maktabمَكْتَب.mp3"
-        ],
-        letters: ["مَـ", "كْـ", "تَـ", "بٌ"],
-        questionAr: "ما الكَلِمَةُ الَّتي تَعني مَكانَ العَمَلِ أوِ الدِّراسَةِ؟",
-        questionEn: "Which word means a place for work or study?"
-      },
-      {
-        word: "قَهْوَةٌ",
-        audioCandidates: [
-          "./qahwa.mp3",
-          "./Qahwa%D9%82%D9%87%D9%88%D8%A9.mp3",
-          "./Qahwaقهوة.mp3"
-        ],
-        letters: ["قَـ", "هْـ", "وَ", "ةٌ"],
-        questionAr: "ما الكَلِمَةُ الَّتي تَدُلُّ عَلَى مَشروبٍ ساخِنٍ شائِعٍ؟",
-        questionEn: "Which word refers to a common hot drink?"
-      },
-      {
-        word: "مَدينَةٌ",
-        audioCandidates: [
-          "./madina.mp3",
-          "./Madina%D9%85%D9%8E%D8%AF%D9%8A%D9%86%D9%8E%D8%A9.mp3",
-          "./Madinaمَدينَة.mp3"
-        ],
-        letters: ["مَـ", "دِ", "يـ", "نَـ", "ةٌ"],
-        questionAr: "ما الكَلِمَةُ الَّتي تَعني تَجَمُّعاً حَضَرِيّاً كَبيراً؟",
-        questionEn: "Which word means a large urban settlement?"
-      },
-      {
-        word: "رِسالَةٌ",
-        audioCandidates: [
-          "./risala.mp3",
-          "./%D8%B1%D9%90%D8%B3%D8%A7%D9%84%D9%8E%D8%A9risaala.mp3",
-          "./رِسالَةrisaala.mp3"
-        ],
-        letters: ["رِ", "سـ", "ا", "لَـ", "ةٌ"],
-        questionAr: "ما الكَلِمَةُ الَّتي تَعني نَصّاً يُرسَلُ لِلتَّواصُلِ؟",
-        questionEn: "Which word means a text sent for communication?"
-      }
+      { word: "مَكْتَبٌ", audioCandidates: ["./maktab.mp3", "./Maktab%D9%85%D9%8E%D9%83%D9%92%D8%AA%D9%8E%D8%A8.mp3"], letters: ["مَـ", "كْـ", "تَـ", "بٌ"], questionAr: "ما الكَلِمَةُ الَّتي تَعني مَكانَ العَمَلِ أوِ الدِّراسَةِ؟", questionEn: "Which word means a place for work or study?" },
+      { word: "قَهْوَةٌ", audioCandidates: ["./qahwa.mp3", "./Qahwa%D9%82%D9%87%D9%88%D8%A9.mp3"], letters: ["قَـ", "هْـ", "وَ", "ةٌ"], questionAr: "ما الكَلِمَةُ الَّتي تَدُلُّ عَلَى مَشروبٍ ساخِنٍ شائِعٍ؟", questionEn: "Which word refers to a common hot drink?" },
+      { word: "مَدينَةٌ", audioCandidates: ["./madina.mp3", "./Madina%D9%85%D9%8E%D8%AF%D9%8A%D9%86%D9%8E%D8%A9.mp3"], letters: ["مَـ", "دِ", "يـ", "نَـ", "ةٌ"], questionAr: "ما الكَلِمَةُ الَّتي تَعني تَجَمُّعاً حَضَرِيّاً كَبيراً؟", questionEn: "Which word means a large urban settlement?" },
+      { word: "رِسالَةٌ", audioCandidates: ["./risala.mp3", "./%D8%B1%D9%90%D8%B3%D8%A7%D9%84%D9%8E%D8%A9risaala.mp3"], letters: ["رِ", "سـ", "ا", "لَـ", "ةٌ"], questionAr: "ما الكَلِمَةُ الَّتي تَعني نَصّاً يُرسَلُ لِلتَّواصُلِ؟", questionEn: "Which word means a text sent for communication?" }
     ];
-
-    let index = 0;
-    let score = 0;
-    let draggedTile = null;
-    let currentAudio = null;
-
-    const dropZone = document.getElementById("dropZone");
-    const bankZone = document.getElementById("bankZone");
-    const questionArEl = document.getElementById("questionAr");
-    const questionEnEl = document.getElementById("questionEn");
-    const scoreEl = document.getElementById("score");
-    const progressEl = document.getElementById("progress");
-    const feedbackEl = document.getElementById("feedback");
-    const nextBtn = document.getElementById("nextBtn");
+    let index = 0, score = 0, draggedTile = null, currentAudio = null;
+    const dropZone = document.getElementById("dropZone"), bankZone = document.getElementById("bankZone");
+    const questionArEl = document.getElementById("questionAr"), questionEnEl = document.getElementById("questionEn");
+    const scoreEl = document.getElementById("score"), progressEl = document.getElementById("progress");
+    const feedbackEl = document.getElementById("feedback"), nextBtn = document.getElementById("nextBtn");
 
     function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
     }
-
-    function normalizeArabic(str) {
-      return str.replace(/ـ/g, "").replace(/[\u064B-\u065F\u0670]/g, "").trim();
-    }
-
-    function createTile(char) {
+    function normalizeArabic(s) { return s.replace(/ـ/g, "").replace(/[\u064B-\u065F\u0670]/g, "").trim(); }
+    function clearTileStates() { document.querySelectorAll(".tile").forEach(t => t.classList.remove("correct", "wrong")); }
+    function createTile(ch) {
       const el = document.createElement("div");
-      el.className = "tile";
-      el.textContent = char;
-      el.draggable = true;
-
+      el.className = "tile"; el.textContent = ch; el.draggable = true;
       el.addEventListener("dragstart", () => { draggedTile = el; });
-      el.addEventListener("click", () => {
-        (el.parentElement === bankZone ? dropZone : bankZone).appendChild(el);
-        clearTileStates();
-      });
+      el.addEventListener("click", () => { (el.parentElement === bankZone ? dropZone : bankZone).appendChild(el); clearTileStates(); });
       return el;
     }
-
-    function clearTileStates() {
-      document.querySelectorAll(".tile").forEach(t => t.classList.remove("correct", "wrong"));
+    function setupDropZone(z) {
+      z.addEventListener("dragover", e => { e.preventDefault(); z.classList.add("drag-over"); });
+      z.addEventListener("dragleave", () => z.classList.remove("drag-over"));
+      z.addEventListener("drop", e => { e.preventDefault(); z.classList.remove("drag-over"); if (draggedTile) { z.appendChild(draggedTile); draggedTile = null; clearTileStates(); } });
     }
-
-    function setupDropZone(zone) {
-      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drag-over"); });
-      zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
-      zone.addEventListener("drop", (e) => {
-        e.preventDefault();
-        zone.classList.remove("drag-over");
-        if (draggedTile) {
-          zone.appendChild(draggedTile);
-          draggedTile = null;
-          clearTileStates();
-        }
-      });
-    }
-
     function loadWord() {
       const item = WORDS[index];
-      questionArEl.textContent = item.questionAr;
-      questionEnEl.textContent = item.questionEn;
+      questionArEl.textContent = item.questionAr; questionEnEl.textContent = item.questionEn;
       progressEl.textContent = `${index + 1} / ${WORDS.length}`;
-      dropZone.innerHTML = "";
-      bankZone.innerHTML = "";
-      feedbackEl.className = "feedback";
-      feedbackEl.textContent = "";
-      nextBtn.style.display = "none";
-
+      dropZone.innerHTML = ""; bankZone.innerHTML = "";
+      feedbackEl.className = "feedback"; nextBtn.style.display = "none";
       let mixed = shuffle(item.letters);
       if (mixed.join("") === item.letters.join("")) mixed = mixed.reverse();
       mixed.forEach(ch => bankZone.appendChild(createTile(ch)));
     }
-
     function speakFallback(word) {
       if (!("speechSynthesis" in window)) return false;
       const voices = speechSynthesis.getVoices() || [];
       const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
       if (!arVoice) return false;
-      const utter = new SpeechSynthesisUtterance(word);
-      utter.voice = arVoice;
-      utter.lang = arVoice.lang;
-      utter.rate = 0.9;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(utter);
-      return true;
+      const u = new SpeechSynthesisUtterance(word); u.voice = arVoice; u.lang = arVoice.lang; u.rate = 0.9;
+      speechSynthesis.cancel(); speechSynthesis.speak(u); return true;
     }
-
-    function playCandidates(candidates, fallbackWord, idx = 0) {
-      if (idx >= candidates.length) {
-        if (!speakFallback(fallbackWord)) {
-          feedbackEl.className = "feedback show info";
-          feedbackEl.textContent = `تعذّر تشغيل ملف الصوت في الجذر. تأكدي من رفع ${candidates[0]} بجانب index.html.`;
-        }
+    function playCandidates(cands, word, idx = 0) {
+      if (idx >= cands.length) {
+        if (!speakFallback(word)) { feedbackEl.className = "feedback show info"; feedbackEl.textContent = `تعذّر تشغيل الصوت (${cands[0]}).`; }
         return;
       }
       if (currentAudio) currentAudio.pause();
-      currentAudio = new Audio(candidates[idx]);
-      currentAudio.play().catch(() => playCandidates(candidates, fallbackWord, idx + 1));
+      currentAudio = new Audio(cands[idx]);
+      currentAudio.play().catch(() => playCandidates(cands, word, idx + 1));
     }
-
     document.getElementById("checkBtn").addEventListener("click", () => {
-      const item = WORDS[index];
-      const tiles = [...dropZone.querySelectorAll(".tile")];
-      const attempt = normalizeArabic(tiles.map(t => t.textContent).join(""));
-      const target = normalizeArabic(item.word);
+      const item = WORDS[index], tiles = [...dropZone.querySelectorAll(".tile")];
       clearTileStates();
-
-      if (!tiles.length) {
-        feedbackEl.className = "feedback show info";
-        feedbackEl.textContent = "ضَعِي الحُروفَ في مِنطَقَةِ التَّكوينِ أَوَّلاً.";
-        return;
-      }
-
-      if (attempt === target) {
+      if (!tiles.length) { feedbackEl.className = "feedback show info"; feedbackEl.textContent = "ضَعِي الحُروفَ أَوَّلاً."; return; }
+      if (normalizeArabic(tiles.map(t => t.textContent).join("")) === normalizeArabic(item.word)) {
         tiles.forEach(t => t.classList.add("correct"));
-        score += 10;
-        scoreEl.textContent = score;
-        feedbackEl.className = "feedback show ok";
-        feedbackEl.textContent = `مُمتازٌ! الكَلِمَةُ الصَّحيحَةُ هِيَ: ${item.word}`;
+        score += 10; scoreEl.textContent = score;
+        feedbackEl.className = "feedback show ok"; feedbackEl.textContent = `مُمتازٌ! ${item.word}`;
         nextBtn.style.display = "inline-block";
       } else {
         tiles.forEach(t => t.classList.add("wrong"));
-        feedbackEl.className = "feedback show err";
-        feedbackEl.textContent = "لَيسَت دَقيقَةً بَعدُ. حاوِلي إعادَةَ التَّرتيبِ.";
+        feedbackEl.className = "feedback show err"; feedbackEl.textContent = "حاوِلي إعادَةَ التَّرتيبِ.";
       }
     });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      [...dropZone.querySelectorAll(".tile")].forEach(t => bankZone.appendChild(t));
-      clearTileStates();
-      feedbackEl.className = "feedback";
-    });
-
-    document.getElementById("speakBtn").addEventListener("click", () => {
-      const item = WORDS[index];
-      playCandidates(item.audioCandidates, item.word, 0);
-    });
-
+    document.getElementById("clearBtn").addEventListener("click", () => { [...dropZone.querySelectorAll(".tile")].forEach(t => bankZone.appendChild(t)); clearTileStates(); feedbackEl.className = "feedback"; });
+    document.getElementById("speakBtn").addEventListener("click", () => { const item = WORDS[index]; playCandidates(item.audioCandidates, item.word, 0); });
     document.getElementById("resetBtn").addEventListener("click", loadWord);
     nextBtn.addEventListener("click", () => { index = (index + 1) % WORDS.length; loadWord(); });
-
-    setupDropZone(dropZone);
-    setupDropZone(bankZone);
-    loadWord();
+    setupDropZone(dropZone); setupDropZone(bankZone); loadWord();
   </script>
 </body>
 </html>

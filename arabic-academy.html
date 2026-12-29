@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية العربية — الفصحى والدارجة | Arabic Academy</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --dz: #0284c7;
+      --dz-bg: #e0f2fe;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #34d399;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #f87171;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px;
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 { margin: 0; font-size: 1.55rem; }
+    .en-sub { direction: ltr; text-align: left; color: var(--dz); font-weight: 700; font-size: 0.92rem; }
+    .lead { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .track-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .track-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .track-btn .en { display: block; font-size: 0.74rem; direction: ltr; opacity: 0.85; }
+    .track-btn.active.msa { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .track-btn.active.dz { background: var(--dz); color: #fff; border-color: var(--dz); }
+
+    .levels-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+
+    .level-pill {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .level-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .sidebar h2 { margin: 0 0 10px; font-size: 1.02rem; }
+    .lesson-item {
+      width: 100%;
+      text-align: right;
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .lesson-item .en { display: block; direction: ltr; text-align: left; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .lesson-item.active { border-color: var(--accent); background: #ecfdf5; }
+    .dz-mode .lesson-item.active { border-color: var(--dz); background: var(--dz-bg); }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: var(--dz-bg);
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .mini-glyph { font-size: 1.85rem; font-weight: 800; }
+    .mini-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .mini-en { font-size: 0.74rem; color: var(--dz); direction: ltr; margin-top: 2px; }
+
+    .audio-btn {
+      margin-top: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .audio-btn:hover { background: var(--card-2); }
+
+    .exercise-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .q-ar { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+    .q-en { direction: ltr; text-align: left; color: var(--dz); font-size: 0.85rem; margin-bottom: 12px; }
+
+    .options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .opt-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .opt-btn.selected { border-color: #0f172a; background: #e2e8f0; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      cursor: pointer;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+    }
+
+    .dz-mode .btn-primary { background: var(--dz); }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
+
+    .note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <div class="top">
+      <div>
+        <h1>أكاديمية العربية — مستويات الفصحى والدارجة</h1>
+        <div class="en-sub">Arabic Academy — MSA &amp; Algerian Darija Levels</div>
+        <p class="lead">اختاري المسار والمستوى، ثم ادرسي الدرس واختبري نفسك في التمرين الفوري — Choose track &amp; level</p>
+      </div>
+      <div class="track-switch">
+        <button type="button" class="track-btn active msa" data-track="msa">
+          الفصحى (القراءة والكتابة)
+          <span class="en">MSA Track</span>
+        </button>
+        <button type="button" class="track-btn dz" data-track="dz">
+          الدارجة الجزائرية
+          <span class="en">Algerian Darija Track</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="levels-bar" id="levelsBar"></div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>دروس المستوى <span id="sidebarEn" style="direction:ltr;font-size:0.8rem;color:#475569;">(Lessons)</span></h2>
+        <div id="lessonsList"></div>
+      </aside>
+
+      <main class="panel" id="lessonPanel"></main>
+    </div>
+
+    <div class="note">
+      <strong>ملاحظة للرفع على GitHub Pages:</strong> ضعي هذا الملف باسم <code>index.html</code> (أو <code>academy.html</code>) في جذر المستودع، وارفعي ملفات الصوت المقابلة في <code>./audio/</code> (أو الجذر) بنفس الأسماء المحددة في كل درس؛ وإذا لم يوجد ملف صوتي فسيعمل النطق الصوتي الاحتياطي للمتصفح عند الإمكان.
+    </div>
+  </div>
+
+  <script>
+    const CURRICULUM = {
+      msa: {
+        labelAr: "الفصحى",
+        levels: [
+          {
+            id: "msa-1",
+            titleAr: "المستوى 1: الحروف والحركات",
+            titleEn: "Level 1: Letters & Vowels",
+            lessons: [
+              {
+                id: "vowels",
+                titleAr: "التمهيد: الحركات والمدود",
+                titleEn: "Intro: Short & Long Vowels",
+                summary: "الفتحة والضمة والكسرة والسكون أساس قراءة الحروف قبل وصلها.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "ـَ", sub: "فتحة (a)", en: "Fatha", speak: "فتحة" },
+                  { glyph: "ـُ", sub: "ضمة (u)", en: "Damma", speak: "ضمة" },
+                  { glyph: "ـِ", sub: "كسرة (i)", en: "Kasra", speak: "كسرة" },
+                  { glyph: "ـْ", sub: "سكون", en: "Sukoon", speak: "سكون" }
+                ],
+                exercise: {
+                  qAr: "أيّ حركة تدل على صوت قصير مفتوح للأعلى؟",
+                  qEn: "Which diacritic marks a short open 'a' sound?",
+                  options: ["ـَ", "ـُ", "ـِ", "ـْ"],
+                  answer: "ـَ",
+                  feedback: "أحسنتِ! الفتحة (ـَ) تعطي صوتاً قصيراً مفتوحاً."
+                }
+              },
+              {
+                id: "b-t-th",
+                titleAr: "المجموعة 1: ب • ت • ث",
+                titleEn: "Group 1: Baa, Taa, Thaa",
+                summary: "نفس الشكل الأساسي؛ الفرق في مكان النقاط وعددها.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "ب", sub: "نقطة تحت", en: "Baa", speak: "باء" },
+                  { glyph: "ت", sub: "نقطتان فوق", en: "Taa", speak: "تاء" },
+                  { glyph: "ث", sub: "ثلاث نقاط فوق", en: "Thaa", speak: "ثاء" }
+                ],
+                exercise: {
+                  qAr: "اختاري الحرف الذي يحتوي على ثلاث نقاط فوقه:",
+                  qEn: "Pick the letter with three dots above:",
+                  options: ["ب", "ت", "ث"],
+                  answer: "ث",
+                  feedback: "ممتاز! الثاء (ث) بثلاث نقاط فوق."
+                }
+              },
+              {
+                id: "j-h-kh",
+                titleAr: "المجموعة 2: ج • ح • خ",
+                titleEn: "Group 2: Jeem, Haa, Khaa",
+                summary: "نبدأ بـ (ج، ح، خ) مع التركيز على الفرق بين الحاء الصافية والخاء الخشنة.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "ج", sub: "نقطة في الوسط", en: "Jeem", speak: "جيم" },
+                  { glyph: "ح", sub: "بلا نقاط (حلقي)", en: "Haa", speak: "حاء" },
+                  { glyph: "خ", sub: "نقطة فوق (خشن)", en: "Khaa", speak: "خاء" }
+                ],
+                exercise: {
+                  qAr: "أيّ حرف يُنطق من الحلق دون نقاط؟",
+                  qEn: "Which throat letter has no dots?",
+                  options: ["ج", "ح", "خ"],
+                  answer: "ح",
+                  feedback: "صحيح! الحاء (ح) بلا نقاط."
+                }
+              },
+              {
+                id: "alif-hamza",
+                titleAr: "الوحدة الأخيرة: الألف والهمزات",
+                titleEn: "Final Unit: Alif & Hamza",
+                summary: "نُرجئ الهمزة وأشكالها إلى الأخير بعد إتقان وصل الحروف وكتابتها.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "أ / إ", sub: "همزة فوق/تحت الألف", en: "Alif Hamza", speak: "همزة" },
+                  { glyph: "ؤ", sub: "همزة على واو", en: "Hamza on Waw", speak: "همزة على واو" },
+                  { glyph: "ئـ", sub: "همزة على نبرة", en: "Hamza on Kursi", speak: "همزة على نبرة" }
+                ],
+                exercise: {
+                  qAr: "ما الشكل الصحيح للهمزة المكسورة تحت الألف؟",
+                  qEn: "Which form shows Hamza below Alif?",
+                  options: ["أ", "إ", "ؤ"],
+                  answer: "إ",
+                  feedback: "أحسنتِ! الهمزة المكسورة تُكتب تحت الألف (إ)."
+                }
+              }
+            ]
+          },
+          {
+            id: "msa-2",
+            titleAr: "المستوى 2: المقاطع والكلمات",
+            titleEn: "Level 2: Syllables & Words",
+            lessons: [
+              {
+                id: "word-sorter",
+                titleAr: "المُرتّب السريع (تمرين تفاعلي)",
+                titleEn: "Word Sorter Exercise",
+                summary: "رتّبي المقاطع لتكوين كلمات فصيحة شائعة.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "مَكْتَبٌ", sub: "مكتب", en: "Office / Desk", speak: "مكتب" },
+                  { glyph: "قَهْوَةٌ", sub: "قهوة", en: "Coffee", speak: "قهوة" },
+                  { glyph: "مَدِينَةٌ", sub: "مدينة", en: "City", speak: "مدينة" }
+                ],
+                exercise: {
+                  qAr: "ما الكلمة التي تعني مكان العمل أو الدراسة؟",
+                  qEn: "Which word means office or desk?",
+                  options: ["مَكْتَبٌ", "قَهْوَةٌ", "رِسَالَةٌ"],
+                  answer: "مَكْتَبٌ",
+                  feedback: "صحيح! مَكْتَبٌ."
+                }
+              }
+            ]
+          },
+          {
+            id: "msa-3",
+            titleAr: "المستوى 3: الإملاء والتمييز السمعي",
+            titleEn: "Level 3: Smart Dictation",
+            lessons: [
+              {
+                id: "emphatics",
+                titleAr: "التمييز بين الحروف المفخّمة",
+                titleEn: "Emphatic Contrast",
+                summary: "تدريب سمعي على ط، ظ، ض، ص، ع، غ.",
+                audioPrefix: "./",
+                cards: [
+                  { glyph: "طَبِيبٌ", sub: "ط", en: "Doctor", speak: "طبيب" },
+                  { glyph: "ظَهْرٌ", sub: "ظ", en: "Back / Noon", speak: "ظهر" },
+                  { glyph: "عَيْنٌ", sub: "ع", en: "Eye", speak: "عين" }
+                ],
+                exercise: {
+                  qAr: "أيّ كلمة تبدأ بحرف (ع) الحلقي؟",
+                  qEn: "Which word starts with throat 'ayn?",
+                  options: ["غُرْفَةٌ", "عَيْنٌ", "طَبِيبٌ"],
+                  answer: "عَيْنٌ",
+                  feedback: "ممتاز! عَيْنٌ."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      dz: {
+        labelAr: "الدارجة الجزائرية",
+        levels: [
+          {
+            id: "dz-1",
+            titleAr: "المستوى 1: التحيات والأساسيات",
+            titleEn: "Level 1: Greetings & Basics",
+            lessons: [
+              {
+                id: "greetings",
+                titleAr: "التحية والسؤال عن الحال",
+                titleEn: "Greetings & How are you?",
+                summary: "عبارات يومية أساسية في الدارجة الجزائرية.",
+                audioPrefix: "./audio/dz/",
+                cards: [
+                  { glyph: "السلام عليكم", sub: "تحية عامة", en: "Peace be upon you", speak: "السلام عليكم" },
+                  { glyph: "واش راك؟", sub: "للمذكر", en: "How are you? (m)", speak: "واش راك" },
+                  { glyph: "واش راكي؟", sub: "للمؤنث", en: "How are you? (f)", speak: "واش راكي" }
+                ],
+                exercise: {
+                  qAr: "كيف نسأل فتاة عن حالها بالدارجة الجزائرية؟",
+                  qEn: "How do you ask a female 'How are you?' in Darija?",
+                  options: ["واش راك؟", "واش راكي؟", "بزاف"],
+                  answer: "واش راكي؟",
+                  feedback: "صحيح! «واش راكي؟» للمؤنث."
+                }
+              },
+              {
+                id: "numbers-dz",
+                titleAr: "الأرقام والكميات الشائعة",
+                titleEn: "Numbers & Quantities",
+                summary: "كلمات مستعملة بكثرة في السوق والحياة اليومية.",
+                audioPrefix: "./audio/dz/",
+                cards: [
+                  { glyph: "بزاف", sub: "كثير / جداً", en: "A lot / Very", speak: "بزاف" },
+                  { glyph: "شوية", sub: "قليل", en: "A little", speak: "شوية" },
+                  { glyph: "واحد", sub: "1", en: "One", speak: "واحد" }
+                ],
+                exercise: {
+                  qAr: "ما معنى «بزاف»؟",
+                  qEn: "What does 'bzzaf' mean?",
+                  options: ["قليل", "كثير / جداً", "غداً"],
+                  answer: "كثير / جداً",
+                  feedback: "ممتاز! «بزاف» تعني كثيراً أو جداً."
+                }
+              }
+            ]
+          },
+          {
+            id: "dz-2",
+            titleAr: "المستوى 2: الحياة اليومية والقهوة",
+            titleEn: "Level 2: Daily Life & Café",
+            lessons: [
+              {
+                id: "cafe-dz",
+                titleAr: "في المقهى والشارع",
+                titleEn: "At the Café & Street",
+                summary: "طلبات بسيطة ومفردات شائعة.",
+                audioPrefix: "./audio/dz/",
+                cards: [
+                  { glyph: "قهوة كحلة", sub: "قهوة سوداء", en: "Black coffee", speak: "قهوة كحلة" },
+                  { glyph: "بالاك", sub: "ربما / انتبه", en: "Maybe / Watch out", speak: "بالاك" }
+                ],
+                exercise: {
+                  qAr: "ما معنى «قهوة كحلة»؟",
+                  qEn: "What is 'qahwa kahla'?",
+                  options: ["قهوة بالحليب", "قهوة سوداء", "شاي بالنعناع"],
+                  answer: "قهوة سوداء",
+                  feedback: "صحيح! «كحلة» تعني سوداء."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    let track = "msa";
+    let levelIdx = 0;
+    let lessonIdx = 0;
+    let selectedOption = null;
+
+    const shell = document.getElementById("shell");
+    const levelsBar = document.getElementById("levelsBar");
+    const lessonsList = document.getElementById("lessonsList");
+    const lessonPanel = document.getElementById("lessonPanel");
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ar-SA";
+      utter.rate = 0.9;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      shell.classList.toggle("dz-mode", track === "dz");
+      document.querySelectorAll(".track-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.track === track);
+      });
+
+      const currentTrack = CURRICULUM[track];
+      levelsBar.innerHTML = "";
+      currentTrack.levels.forEach((lvl, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-pill" + (i === levelIdx ? " active" : "");
+        btn.textContent = lvl.titleAr;
+        btn.addEventListener("click", () => {
+          levelIdx = i;
+          lessonIdx = 0;
+          selectedOption = null;
+          renderAll();
+        });
+        levelsBar.appendChild(btn);
+      });
+
+      const currentLevel = currentTrack.levels[levelIdx];
+      lessonsList.innerHTML = "";
+      currentLevel.lessons.forEach((lsn, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lesson-item" + (i === lessonIdx ? " active" : "");
+        btn.innerHTML = `${lsn.titleAr}<span class="en">${lsn.titleEn}</span>`;
+        btn.addEventListener("click", () => {
+          lessonIdx = i;
+          selectedOption = null;
+          renderAll();
+        });
+        lessonsList.appendChild(btn);
+      });
+
+      const lesson = currentLevel.lessons[lessonIdx];
+      lessonPanel.innerHTML = `
+        <div class="panel-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">${lesson.titleAr}</h2>
+            <div style="direction:ltr;text-align:left;color:#0284c7;font-weight:700;font-size:0.86rem;">${lesson.titleEn}</div>
+          </div>
+          <span class="badge">${currentTrack.labelAr} • ${currentLevel.titleEn.split(":")[0]}</span>
+        </div>
+        <p style="color:#475569;margin:0 0 12px;line-height:1.65;">${lesson.summary}</p>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="exercise-box">
+          <div class="q-ar">${lesson.exercise.qAr}</div>
+          <div class="q-en">${lesson.exercise.qEn}</div>
+          <div class="options" id="optionsBox"></div>
+          <div class="actions">
+            <button type="button" class="btn-primary" id="checkExBtn">تحقّق (Check)</button>
+          </div>
+          <div class="feedback" id="exFeedback"></div>
+        </div>
+      `;
+
+      const cardsGrid = document.getElementById("cardsGrid");
+      lesson.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "mini-card";
+        card.innerHTML = `
+          <div class="mini-glyph">${c.glyph}</div>
+          <div class="mini-sub">${c.sub}</div>
+          <div class="mini-en">${c.en}</div>
+          <button type="button" class="audio-btn">استماع (Listen)</button>
+        `;
+        card.querySelector(".audio-btn").addEventListener("click", () => speakText(c.speak));
+        cardsGrid.appendChild(card);
+      });
+
+      const optionsBox = document.getElementById("optionsBox");
+      lesson.exercise.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          selectedOption = opt;
+          optionsBox.querySelectorAll(".opt-btn").forEach(b => b.classList.toggle("selected", b.textContent === opt));
+        });
+        optionsBox.appendChild(btn);
+      });
+
+      document.getElementById("checkExBtn").addEventListener("click", () => {
+        const fb = document.getElementById("exFeedback");
+        if (!selectedOption) {
+          fb.className = "feedback show err";
+          fb.textContent = "اختاري إجابة أولاً (Select an option first).";
+          return;
+        }
+        if (selectedOption === lesson.exercise.answer) {
+          fb.className = "feedback show ok";
+          fb.textContent = lesson.exercise.feedback;
+        } else {
+          fb.className = "feedback show err";
+          fb.textContent = "ليست صحيحة بعد، جرّبي مرة أخرى (Try again).";
+        }
+      });
+    }
+
+    document.querySelectorAll(".track-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        track = btn.dataset.track;
+        levelIdx = 0;
+        lessonIdx = 0;
+        selectedOption = null;
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
