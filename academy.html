@@ -343,12 +343,33 @@
 function popLetter(el, slug, name) {
   el.classList.add("pop");
   setTimeout(() => el.classList.remove("pop"), 300);
-  const fileName = LETTER_AUDIO_FILES[slug];
-  const candidates = [
-    `./audio/letters/${slug}.mp3`,
-    fileName ? `./${encodeURIComponent(fileName)}` : null
-  ].filter(Boolean);
-  playCandidates(candidates, name, name);
+
+  const files = {
+    alif: "Alif.m4a", baa: "Baa.m4a", taa: "Taa.m4a", thaa: "Thaa.m4a",
+    jeem: "Jeem.m4a", haa: "7aa.m4a", khaa: "Khaa.m4a", daal: "Daal.m4a",
+    dhaal: "Dhaal.m4a", raa: "Raa.m4a", zaay: "Zaay.m4a", seen: "Seen.m4a",
+    sheen: "Sheen.m4a", saad: "Saad.m4a", dhaad: "Dhaad.m4a", taa_emph: "Taa-1.m4a",
+    dhaa_emph: "Dhaa.m4a", ayn: "3ayn.m4a", ghayn: "Ghayn.m4a", faa: "Faa.m4a",
+    qaaf: "Qaaf.m4a", kaaf: "Kaaf.m4a", laam: "Laam.m4a", meem: "Meem.m4a",
+    noon: "Noon.m4a", haa_end: "Haa.m4a", waaw: "Waaw.m4a", yaa: "Yaa.m4a"
+  };
+
+  const file = files[slug];
+  const statusEl = document.getElementById("nowPlaying");
+  if (!file) return;
+
+  if (window.currentAudio) {
+    window.currentAudio.pause();
+    window.currentAudio.currentTime = 0;
+  }
+
+  const audio = new Audio(`./${file}`);
+  window.currentAudio = audio;
+  statusEl.textContent = `يُسمع الآن: ${name}`;
+
+  audio.play().catch(() => {
+    statusEl.textContent = `تعذّر تشغيل ${file} داخل الصفحة`;
+  });
 }
 
     function renderWords(containerId, list) {
