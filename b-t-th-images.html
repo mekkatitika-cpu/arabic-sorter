@@ -141,17 +141,19 @@
       padding: 6px 12px;
       font-weight: 700;
     }
+  .pic{font-size:4rem;min-height:1.2em}.pic img{width:100%;height:130px;object-fit:contain}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <a href="./index.html">→ الصفحة الرئيسية</a>
     <div class="top">
       <div>
         <h1>ملف الصور والصوت — حروف (ب • ت • ث)</h1>
         <p class="sub">اضغطي على الكلمة أو البطاقة لتشغيل الصوت مع إبراز كل مقطع/حرف متتالياً لتتبع القراءة بسهولة.</p>
       </div>
       <div class="status-bar" style="margin:0;">
-        <span id="statusText">جاهز للاستماع (37 ملفاً)</span>
+        <span id="statusText">جاهز للاستماع </span>
         <button type="button" class="stop-btn" id="stopBtn">إيقاف (Stop)</button>
       </div>
     </div>
@@ -626,7 +628,8 @@
   }
 ];
 
-    const AUDIO_DIRS = ["./audio/b-t-th/", "./audio/", "./"];
+    const PICS = {"Bayd": "🥚", "Bayt": "🏠", "Bint": "👧", "Burtuqal": "🍊", "Jabal": "⛰️", "Tuffah": "🍎", "Thiran": "🐂", "Thawm": "🧄", "Kamthari": "🍐", "Miftah": "🔑", "Tabeeb": "🧑‍⚕️", "Tathaa'ub": "🥱", "Yaktub": "✍️", "Sawt": "🔊", "Mubara": "⚽", "Thuraya": "✨"};
+    const AUDIO_DIRS = ["./"];
     let currentFilter = "ALL";
     let activeAudio = null;
     let timers = [];
@@ -677,7 +680,7 @@
     function playItemAudio(item, cardEl) {
       stopAll();
       cardEl.classList.add("playing");
-      document.getElementById("statusText").textContent = `يُشغّل: ${item.ar} (${item.file})`;
+      document.getElementById("statusText").textContent = `يُشغّل: ${item.ar}`;
 
       const candidates = AUDIO_DIRS.map(d => d + item.file);
       let idx = 0;
@@ -720,10 +723,9 @@
         card.className = "card";
         const sylHtml = item.syls.map(s => `<span class="syl">${s}</span>`).join("");
         card.innerHTML = `
+          <div class="pic">${PICS[item.en] || ""}<img src="./images/words/${item.file.replace(".mp3",".jpg")}" alt="" onload="this.parentNode.replaceChildren(this)" onerror="this.remove()"></div>
           <div class="word-line">${sylHtml}</div>
           <div class="meta-en">${item.en}</div>
-          <div class="meta-file">${item.file}</div>
-          <div class="badge">مجموعة: ${item.group} • اضغط للتتبع</div>
         `;
         card.addEventListener("click", () => playItemAudio(item, card));
         grid.appendChild(card);

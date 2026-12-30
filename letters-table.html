@@ -1,196 +1,62 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>جدول الحروف العربية الناطق</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: "Noto Naskh Arabic", "Amiri", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .top {
-      max-width: 1100px;
-      margin: 0 auto 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .top h1 { margin: 0; font-size: 1.8rem; }
-    .back-link {
-      text-decoration: none;
-      color: var(--accent);
-      font-weight: 700;
-      padding: 10px 16px;
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      background: #fff;
-    }
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 14px;
-    }
-    button.letter-card {
-      appearance: none;
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      background: var(--card);
-      padding: 22px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    button.letter-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-    .glyph {
-      font-size: 3.4rem;
-      line-height: 1.1;
-      font-weight: 700;
-    }
-    .name {
-      font-size: 1.1rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    button.letter-card.is-playing {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: scale(1.06);
-      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.22);
-    }
-    button.letter-card.is-playing .glyph {
-      color: var(--accent);
-    }
-    .status-bar {
-      max-width: 1100px;
-      margin: 20px auto 0;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .stop-btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 14px;
-      background: #e2e8f0;
-      color: var(--ink);
-      cursor: pointer;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول الحروف الناطق</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:"Noto Naskh Arabic","Amiri",system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+main{max-width:900px;margin:auto}h1{text-align:center}a{color:#0f766e;font-weight:700}.sub{text-align:center;color:#475569}
+table{width:100%;border-collapse:collapse;background:#fff;text-align:center}th,td{border:1px solid #cbd5e1;padding:3px}thead th{background:#0f766e;color:#fff;position:sticky;top:0}
+td button{width:100%;font:700 2.2rem "Noto Naskh Arabic","Amiri",serif;border:0;background:none;color:inherit;cursor:pointer;border-radius:10px;padding:4px 0}tr.on{background:#ccfbf1}#msg{color:#b91c1c;text-align:center}
+</style>
 </head>
 <body>
-  <div class="top">
-    <h1>جدول الحروف العربية — اضغط للنطق</h1>
-    <a class="back-link" href="./academy.html">العودة إلى الأكاديمية</a>
-  </div>
-
-  <div id="grid" class="grid"></div>
-
-  <div class="status-bar">
-    <span id="status">اضغط على أي حرف لسماع نطقه.</span>
-    <button id="stopBtn" class="stop-btn" type="button">إيقاف</button>
-  </div>
-
-  <script>
-    // عدّلي أسماء الملفات هنا إذا كانت مختلفة داخل audio/letters/
-    const LETTERS = [
-      ["أ", "alif", "ألف"], ["ب", "baa", "باء"], ["ت", "taa", "تاء"], ["ث", "thaa", "ثاء"],
-      ["ج", "jeem", "جيم"], ["ح", "haa", "حاء"], ["خ", "khaa", "خاء"], ["د", "daal", "دال"],
-      ["ذ", "dhaal", "ذال"], ["ر", "raa", "راء"], ["ز", "zaay", "زاي"], ["س", "seen", "سين"],
-      ["ش", "sheen", "شين"], ["ص", "saad", "صاد"], ["ض", "dhaad", "ضاد"], ["ط", "taa-emph", "طاء"],
-      ["ظ", "dhaa-emph", "ظاء"], ["ع", "ayn", "عين"], ["غ", "ghayn", "غين"], ["ف", "faa", "فاء"],
-      ["ق", "qaaf", "قاف"], ["ك", "kaaf", "كاف"], ["ل", "laam", "لام"], ["م", "meem", "ميم"],
-      ["ن", "noon", "نون"], ["هـ", "haa-end", "هاء"], ["و", "waaw", "واو"], ["ي", "yaa", "ياء"]
-    ];
-
-    const grid = document.getElementById("grid");
-    const statusEl = document.getElementById("status");
-    const stopBtn = document.getElementById("stopBtn");
-
-    let currentAudio = null;
-    let activeCard = null;
-
-    function clearHighlight() {
-      if (activeCard) {
-        activeCard.classList.remove("is-playing");
-        activeCard = null;
-      }
-    }
-
-    function stopAudio() {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-        currentAudio = null;
-      }
-      clearHighlight();
-      statusEl.textContent = "تم الإيقاف. اضغط على أي حرف للاستماع.";
-    }
-
-    stopBtn.addEventListener("click", stopAudio);
-
-    for (const [glyph, slug, label] of LETTERS) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "letter-card";
-      btn.innerHTML = `<span class="glyph">${glyph}</span><span class="name">${label}</span>`;
-
-      btn.addEventListener("click", () => {
-        if (currentAudio) {
-          currentAudio.pause();
-          currentAudio.currentTime = 0;
-        }
-        clearHighlight();
-
-        const audio = new Audio(`./audio/letters/${slug}.mp3`);
-        currentAudio = audio;
-        activeCard = btn;
-        btn.classList.add("is-playing");
-        statusEl.textContent = `يُقرأ الآن: ${label} (${glyph})`;
-
-        audio.addEventListener("ended", () => {
-          clearHighlight();
-          statusEl.textContent = `اكتملت قراءة: ${label}`;
-        });
-
-        audio.play().catch(() => {
-          clearHighlight();
-          statusEl.textContent = `تعذّر العثور على الملف: ./audio/letters/${slug}.mp3`;
-        });
-      });
-
-      grid.appendChild(btn);
-    }
-  </script>
+<main>
+<a href="./index.html">→ الصفحة الرئيسية</a>
+<h1>الحروف وأشكال كتابتها</h1>
+<p class="sub">اضغط على أي شكل لتسمع الحرف 🔊</p>
+<p id="msg" role="status"></p>
+<table><thead><tr><th>الاسم</th><th>منفرد</th><th>أوّل</th><th>وسط</th><th>آخر</th></tr></thead><tbody>
+<tr><th>ألف</th><td><button data-s="Alif" aria-label="ألف">ا</button></td><td><button data-s="Alif" aria-label="ألف">ا</button></td><td><button data-s="Alif" aria-label="ألف">‍ا</button></td><td><button data-s="Alif" aria-label="ألف">‍ا</button></td></tr>
+<tr><th>باء</th><td><button data-s="Baa" aria-label="باء">ب</button></td><td><button data-s="Baa" aria-label="باء">ب‍</button></td><td><button data-s="Baa" aria-label="باء">‍ب‍</button></td><td><button data-s="Baa" aria-label="باء">‍ب</button></td></tr>
+<tr><th>تاء</th><td><button data-s="Taa" aria-label="تاء">ت</button></td><td><button data-s="Taa" aria-label="تاء">ت‍</button></td><td><button data-s="Taa" aria-label="تاء">‍ت‍</button></td><td><button data-s="Taa" aria-label="تاء">‍ت</button></td></tr>
+<tr><th>ثاء</th><td><button data-s="Thaa" aria-label="ثاء">ث</button></td><td><button data-s="Thaa" aria-label="ثاء">ث‍</button></td><td><button data-s="Thaa" aria-label="ثاء">‍ث‍</button></td><td><button data-s="Thaa" aria-label="ثاء">‍ث</button></td></tr>
+<tr><th>جيم</th><td><button data-s="Jeem" aria-label="جيم">ج</button></td><td><button data-s="Jeem" aria-label="جيم">ج‍</button></td><td><button data-s="Jeem" aria-label="جيم">‍ج‍</button></td><td><button data-s="Jeem" aria-label="جيم">‍ج</button></td></tr>
+<tr><th>حاء</th><td><button data-s="7aa" aria-label="حاء">ح</button></td><td><button data-s="7aa" aria-label="حاء">ح‍</button></td><td><button data-s="7aa" aria-label="حاء">‍ح‍</button></td><td><button data-s="7aa" aria-label="حاء">‍ح</button></td></tr>
+<tr><th>خاء</th><td><button data-s="Khaa" aria-label="خاء">خ</button></td><td><button data-s="Khaa" aria-label="خاء">خ‍</button></td><td><button data-s="Khaa" aria-label="خاء">‍خ‍</button></td><td><button data-s="Khaa" aria-label="خاء">‍خ</button></td></tr>
+<tr><th>دال</th><td><button data-s="Daal" aria-label="دال">د</button></td><td><button data-s="Daal" aria-label="دال">د</button></td><td><button data-s="Daal" aria-label="دال">‍د</button></td><td><button data-s="Daal" aria-label="دال">‍د</button></td></tr>
+<tr><th>ذال</th><td><button data-s="Dhaal" aria-label="ذال">ذ</button></td><td><button data-s="Dhaal" aria-label="ذال">ذ</button></td><td><button data-s="Dhaal" aria-label="ذال">‍ذ</button></td><td><button data-s="Dhaal" aria-label="ذال">‍ذ</button></td></tr>
+<tr><th>راء</th><td><button data-s="Raa" aria-label="راء">ر</button></td><td><button data-s="Raa" aria-label="راء">ر</button></td><td><button data-s="Raa" aria-label="راء">‍ر</button></td><td><button data-s="Raa" aria-label="راء">‍ر</button></td></tr>
+<tr><th>زاي</th><td><button data-s="Zaay" aria-label="زاي">ز</button></td><td><button data-s="Zaay" aria-label="زاي">ز</button></td><td><button data-s="Zaay" aria-label="زاي">‍ز</button></td><td><button data-s="Zaay" aria-label="زاي">‍ز</button></td></tr>
+<tr><th>سين</th><td><button data-s="Seen" aria-label="سين">س</button></td><td><button data-s="Seen" aria-label="سين">س‍</button></td><td><button data-s="Seen" aria-label="سين">‍س‍</button></td><td><button data-s="Seen" aria-label="سين">‍س</button></td></tr>
+<tr><th>شين</th><td><button data-s="Sheen" aria-label="شين">ش</button></td><td><button data-s="Sheen" aria-label="شين">ش‍</button></td><td><button data-s="Sheen" aria-label="شين">‍ش‍</button></td><td><button data-s="Sheen" aria-label="شين">‍ش</button></td></tr>
+<tr><th>صاد</th><td><button data-s="Saad" aria-label="صاد">ص</button></td><td><button data-s="Saad" aria-label="صاد">ص‍</button></td><td><button data-s="Saad" aria-label="صاد">‍ص‍</button></td><td><button data-s="Saad" aria-label="صاد">‍ص</button></td></tr>
+<tr><th>ضاد</th><td><button data-s="Dhaad" aria-label="ضاد">ض</button></td><td><button data-s="Dhaad" aria-label="ضاد">ض‍</button></td><td><button data-s="Dhaad" aria-label="ضاد">‍ض‍</button></td><td><button data-s="Dhaad" aria-label="ضاد">‍ض</button></td></tr>
+<tr><th>طاء</th><td><button data-s="Taa-1" aria-label="طاء">ط</button></td><td><button data-s="Taa-1" aria-label="طاء">ط‍</button></td><td><button data-s="Taa-1" aria-label="طاء">‍ط‍</button></td><td><button data-s="Taa-1" aria-label="طاء">‍ط</button></td></tr>
+<tr><th>ظاء</th><td><button data-s="Dhaa" aria-label="ظاء">ظ</button></td><td><button data-s="Dhaa" aria-label="ظاء">ظ‍</button></td><td><button data-s="Dhaa" aria-label="ظاء">‍ظ‍</button></td><td><button data-s="Dhaa" aria-label="ظاء">‍ظ</button></td></tr>
+<tr><th>عين</th><td><button data-s="3ayn" aria-label="عين">ع</button></td><td><button data-s="3ayn" aria-label="عين">ع‍</button></td><td><button data-s="3ayn" aria-label="عين">‍ع‍</button></td><td><button data-s="3ayn" aria-label="عين">‍ع</button></td></tr>
+<tr><th>غين</th><td><button data-s="Ghayn" aria-label="غين">غ</button></td><td><button data-s="Ghayn" aria-label="غين">غ‍</button></td><td><button data-s="Ghayn" aria-label="غين">‍غ‍</button></td><td><button data-s="Ghayn" aria-label="غين">‍غ</button></td></tr>
+<tr><th>فاء</th><td><button data-s="Faa" aria-label="فاء">ف</button></td><td><button data-s="Faa" aria-label="فاء">ف‍</button></td><td><button data-s="Faa" aria-label="فاء">‍ف‍</button></td><td><button data-s="Faa" aria-label="فاء">‍ف</button></td></tr>
+<tr><th>قاف</th><td><button data-s="Qaaf" aria-label="قاف">ق</button></td><td><button data-s="Qaaf" aria-label="قاف">ق‍</button></td><td><button data-s="Qaaf" aria-label="قاف">‍ق‍</button></td><td><button data-s="Qaaf" aria-label="قاف">‍ق</button></td></tr>
+<tr><th>كاف</th><td><button data-s="Kaaf" aria-label="كاف">ك</button></td><td><button data-s="Kaaf" aria-label="كاف">ك‍</button></td><td><button data-s="Kaaf" aria-label="كاف">‍ك‍</button></td><td><button data-s="Kaaf" aria-label="كاف">‍ك</button></td></tr>
+<tr><th>لام</th><td><button data-s="Laam" aria-label="لام">ل</button></td><td><button data-s="Laam" aria-label="لام">ل‍</button></td><td><button data-s="Laam" aria-label="لام">‍ل‍</button></td><td><button data-s="Laam" aria-label="لام">‍ل</button></td></tr>
+<tr><th>ميم</th><td><button data-s="Meem" aria-label="ميم">م</button></td><td><button data-s="Meem" aria-label="ميم">م‍</button></td><td><button data-s="Meem" aria-label="ميم">‍م‍</button></td><td><button data-s="Meem" aria-label="ميم">‍م</button></td></tr>
+<tr><th>نون</th><td><button data-s="Noon" aria-label="نون">ن</button></td><td><button data-s="Noon" aria-label="نون">ن‍</button></td><td><button data-s="Noon" aria-label="نون">‍ن‍</button></td><td><button data-s="Noon" aria-label="نون">‍ن</button></td></tr>
+<tr><th>هاء</th><td><button data-s="Haa" aria-label="هاء">ه</button></td><td><button data-s="Haa" aria-label="هاء">ه‍</button></td><td><button data-s="Haa" aria-label="هاء">‍ه‍</button></td><td><button data-s="Haa" aria-label="هاء">‍ه</button></td></tr>
+<tr><th>واو</th><td><button data-s="Waaw" aria-label="واو">و</button></td><td><button data-s="Waaw" aria-label="واو">و</button></td><td><button data-s="Waaw" aria-label="واو">‍و</button></td><td><button data-s="Waaw" aria-label="واو">‍و</button></td></tr>
+<tr><th>ياء</th><td><button data-s="Yaa" aria-label="ياء">ي</button></td><td><button data-s="Yaa" aria-label="ياء">ي‍</button></td><td><button data-s="Yaa" aria-label="ياء">‍ي‍</button></td><td><button data-s="Yaa" aria-label="ياء">‍ي</button></td></tr>
+</tbody></table>
+<script>
+let audio,row;
+document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{
+  if(audio)audio.pause(); if(row)row.classList.remove('on');
+  row=b.closest('tr'); row.classList.add('on'); msg.textContent='';
+  audio=new Audio('./audio/letters/'+b.dataset.s+'.mp3');
+  audio.onended=()=>row.classList.remove('on');
+  audio.play().catch(()=>msg.textContent='تعذّر تشغيل الصوت: '+b.dataset.s+'.mp3');
+});
+</script>
+</main>
 </body>
 </html>

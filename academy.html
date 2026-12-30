@@ -174,6 +174,7 @@
       <small id="nowPlaying">اضغط على أي حرف أو كلمة للاستماع</small>
     </div>
     <div class="controls">
+<a class="btn" href="./index.html">الرئيسية</a>
 <a class="btn primary" href="./asset-arabic-letters.pdf" download>تحميل ملف كتابة الحروف</a>
       <button class="btn active" data-track="msa">الفصحى</button>
       <button class="btn" data-track="darija">الدارجة الجزائرية</button>
@@ -270,15 +271,15 @@
 
     const WORDS = {
       l3: [
-        { slug: "bayd", word: "بَيْض", img: "./images/words/bayd.jpg" },
-        { slug: "bint", word: "بِنْت", img: "./images/words/bint.jpg" },
-        { slug: "burtuqal", word: "بُرْتُقَال", img: "./images/words/burtuqal.jpg" },
-        { slug: "tamr", word: "تَمْر", img: "./images/words/tamr.jpg" },
-        { slug: "teen", word: "تِين", img: "./images/words/teen.jpg" },
-        { slug: "miftah", word: "مِفْتَاح", img: "./images/words/miftah.jpg" },
-        { slug: "thoom", word: "ثَوْم", img: "./images/words/thoom.jpg" },
-        { slug: "thiqa", word: "ثِقَة", img: "./images/words/thiqa.jpg" },
-        { slug: "athath", word: "أَثَاث", img: "./images/words/athath.jpg" }
+        { slug: "bayd", audio: "./Bayd.mp3", word: "بَيْض", img: "./images/words/bayd.jpg" },
+        { slug: "bint", audio: "./Bint.mp3", word: "بِنْت", img: "./images/words/bint.jpg" },
+        { slug: "burtuqal", audio: "./Burtuqal.mp3", word: "بُرْتُقَال", img: "./images/words/burtuqal.jpg" },
+        { slug: "tamr", audio: "./Tamr.mp3", word: "تَمْر", img: "./images/words/tamr.jpg" },
+        { slug: "teen", audio: "./Tin.mp3", word: "تِين", img: "./images/words/teen.jpg" },
+        { slug: "miftah", audio: "./Miftah.mp3", word: "مِفْتَاح", img: "./images/words/miftah.jpg" },
+        { slug: "thoom", audio: "./Thawm.mp3", word: "ثَوْم", img: "./images/words/thoom.jpg" },
+        { slug: "thiqa", audio: "./Thiqa.mp3", word: "ثِقَة", img: "./images/words/thiqa.jpg" },
+        { slug: "athath", audio: "./Athath.mp3", word: "أَثَاث", img: "./images/words/athath.jpg" }
       ],
       l4: [
         { slug: "jamal", word: "جَمَل", img: "./images/words/jamal.jpg" },
@@ -330,85 +331,48 @@
     `).join("");
 
     const LETTER_AUDIO_FILES = {
-  alif: "Alif.m4a", baa: "Baa.m4a", taa: "Taa.m4a", thaa: "Thaa.m4a",
-  jeem: "Jeem.m4a", haa: "7aa.m4a", khaa: "Khaa.m4a", daal: "Daal.m4a",
-  dhaal: "Dhaal.m4a", raa: "Raa.m4a", zaay: "Zaay.m4a", seen: "Seen.m4a",
-  sheen: "Sheen.m4a", saad: "Saad.m4a", dhaad: "Dhaad.m4a", taa_emph: "Taa-1.m4a",
-  dhaa_emph: "Dhaa.m4a", ayn: "3ayn.m4a", ghayn: "Ghayn.m4a", faa: "Faa.m4a",
-  qaaf: "Qaaf.m4a", kaaf: "Kaaf.m4a", laam: "Laam.m4a", meem: "Meem.m4a",
-  noon: "Noon.m4a", haa_end: "Haa.m4a", waaw: "Waaw.m4a", yaa: "Yaa.m4a"
-};
+      alif: "Alif",
+      baa: "Baa",
+      taa: "Taa",
+      thaa: "Thaa",
+      jeem: "Jeem",
+      haa: "7aa",
+      khaa: "Khaa",
+      daal: "Daal",
+      dhaal: "Dhaal",
+      raa: "Raa",
+      zaay: "Zaay",
+      seen: "Seen",
+      sheen: "Sheen",
+      saad: "Saad",
+      dhaad: "Dhaad",
+      taa_emph: "Taa-1",
+      dhaa_emph: "Dhaa",
+      ayn: "3ayn",
+      ghayn: "Ghayn",
+      faa: "Faa",
+      qaaf: "Qaaf",
+      kaaf: "Kaaf",
+      laam: "Laam",
+      meem: "Meem",
+      noon: "Noon",
+      haa_end: "Haa",
+      waaw: "Waaw",
+      yaa: "Yaa"
+    };
 
-function popLetter(el, slug, name) {
-  el.classList.add("pop");
-  setTimeout(() => el.classList.remove("pop"), 300);
-
-  const files = {
-    alif: "Alif.m4a", baa: "Baa.m4a", taa: "Taa.m4a", thaa: "Thaa.m4a",
-    jeem: "Jeem.m4a", haa: "7aa.m4a", khaa: "Khaa.m4a", daal: "Daal.m4a",
-    dhaal: "Dhaal.m4a", raa: "Raa.m4a", zaay: "Zaay.m4a", seen: "Seen.m4a",
-    sheen: "Sheen.m4a", saad: "Saad.m4a", dhaad: "Dhaad.m4a", taa_emph: "Taa-1.m4a",
-    dhaa_emph: "Dhaa.m4a", ayn: "3ayn.m4a", ghayn: "Ghayn.m4a", faa: "Faa.m4a",
-    qaaf: "Qaaf.m4a", kaaf: "Kaaf.m4a", laam: "Laam.m4a", meem: "Meem.m4a",
-    noon: "Noon.m4a", haa_end: "Haa.m4a", waaw: "Waaw.m4a", yaa: "Yaa.m4a"
-  };
-
-  const file = files[slug] || (slug.charAt(0).toUpperCase() + slug.slice(1) + ".m4a");
-  const statusEl = document.getElementById("nowPlaying") || document.getElementById("status");
-
-  if (window.currentAudio) {
-    window.currentAudio.pause();
-    window.currentAudio.currentTime = 0;
-  }
-
-  const audio = new Audio(`./${file}`);
-  window.currentAudio = audio;
-  if (statusEl) statusEl.textContent = `يُسمع الآن: ${name} (${file})`;
-
-  audio.play().catch((err) => {
-    if (statusEl) statusEl.textContent = `تعذّر تشغيل ${file} داخل الصفحة — تجربة النطق`;
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(name);
-      u.lang = "ar-SA";
-      u.rate = 0.85;
-      window.speechSynthesis.speak(u);
+    function popLetter(el, slug, name) {
+      el.classList.add("pop");
+      setTimeout(() => el.classList.remove("pop"), 300);
+      playAudioOrSpeech(`./audio/letters/${LETTER_AUDIO_FILES[slug]}.mp3`, name, name);
     }
-  
-  const files = {
-    alif: "Alif.m4a", baa: "Baa.m4a", taa: "Taa.m4a", thaa: "Thaa.m4a",
-    jeem: "Jeem.m4a", haa: "7aa.m4a", khaa: "Khaa.m4a", daal: "Daal.m4a",
-    dhaal: "Dhaal.m4a", raa: "Raa.m4a", zaay: "Zaay.m4a", seen: "Seen.m4a",
-    sheen: "Sheen.m4a", saad: "Saad.m4a", dhaad: "Dhaad.m4a", taa_emph: "Taa-1.m4a",
-    dhaa_emph: "Dhaa.m4a", ayn: "3ayn.m4a", ghayn: "Ghayn.m4a", faa: "Faa.m4a",
-    qaaf: "Qaaf.m4a", kaaf: "Kaaf.m4a", laam: "Laam.m4a", meem: "Meem.m4a",
-    noon: "Noon.m4a", haa_end: "Haa.m4a", waaw: "Waaw.m4a", yaa: "Yaa.m4a"
-  };
-
-  const file = files[slug];
-  const statusEl = document.getElementById("nowPlaying");
-  if (!file) return;
-
-  if (window.currentAudio) {
-    window.currentAudio.pause();
-    window.currentAudio.currentTime = 0;
-  }
-
-  const audio = new Audio(`./${file}`);
-  window.currentAudio = audio;
-  statusEl.textContent = `يُسمع الآن: ${name}`;
-
-  audio.play().catch(() => {
-    statusEl.textContent = `تعذّر تشغيل ${file} داخل الصفحة`;
-  });
-}
 
     function renderWords(containerId, list) {
       document.getElementById(containerId).innerHTML = list.map((w, idx) => {
         const parts = splitWithHarakaat(w.word);
         const spans = parts.map((ch, i) => `<span class="char-span" id="${containerId}-w${idx}-c${i}">${ch}</span>`).join("");
         return `
-          <div class="card" onclick="playWord('${containerId}', ${idx}, '${w.slug}', '${w.word}', ${parts.length})">
+          <div class="card" onclick="playWord('${containerId}', ${idx}, '${w.audio || `./audio/words/${w.slug}.mp3`}', '${w.word}', ${parts.length})">
             <img class="word-img" src="${w.img}" alt="${w.word}" onerror="this.src=fallbackSvg('${w.word}')">
             <div class="word-letters">${spans}</div>
           </div>
@@ -419,9 +383,9 @@ function popLetter(el, slug, name) {
     renderWords("wordsL3", WORDS.l3);
     renderWords("wordsL4", WORDS.l4);
 
-    function playWord(containerId, idx, slug, word, count) {
+    function playWord(containerId, idx, src, word, count) {
       document.querySelectorAll(".char-span.active").forEach(el => el.classList.remove("active"));
-      playAudioOrSpeech(`./audio/words/${slug}.mp3`, word, word);
+      playAudioOrSpeech(src, word, word);
       const step = 360;
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
