@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>جدول الحروف العربية الناطق</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Noto Naskh Arabic", "Amiri", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .top {
+      max-width: 1100px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .top h1 { margin: 0; font-size: 1.8rem; }
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+    button.letter-card {
+      appearance: none;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      padding: 22px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    button.letter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .glyph {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    .name {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    button.letter-card.is-playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.22);
+    }
+    button.letter-card.is-playing .glyph {
+      color: var(--accent);
+    }
+    .status-bar {
+      max-width: 1100px;
+      margin: 20px auto 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .stop-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      background: #e2e8f0;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>جدول الحروف العربية — اضغط للنطق</h1>
+    <a class="back-link" href="./academy.html">العودة إلى الأكاديمية</a>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div class="status-bar">
+    <span id="status">اضغط على أي حرف لسماع نطقه.</span>
+    <button id="stopBtn" class="stop-btn" type="button">إيقاف</button>
+  </div>
+
+  <script>
+    // عدّلي أسماء الملفات هنا إذا كانت مختلفة داخل audio/letters/
+    const LETTERS = [
+      ["أ", "alif", "ألف"], ["ب", "baa", "باء"], ["ت", "taa", "تاء"], ["ث", "thaa", "ثاء"],
+      ["ج", "jeem", "جيم"], ["ح", "haa", "حاء"], ["خ", "khaa", "خاء"], ["د", "daal", "دال"],
+      ["ذ", "dhaal", "ذال"], ["ر", "raa", "راء"], ["ز", "zaay", "زاي"], ["س", "seen", "سين"],
+      ["ش", "sheen", "شين"], ["ص", "saad", "صاد"], ["ض", "dhaad", "ضاد"], ["ط", "taa-emph", "طاء"],
+      ["ظ", "dhaa-emph", "ظاء"], ["ع", "ayn", "عين"], ["غ", "ghayn", "غين"], ["ف", "faa", "فاء"],
+      ["ق", "qaaf", "قاف"], ["ك", "kaaf", "كاف"], ["ل", "laam", "لام"], ["م", "meem", "ميم"],
+      ["ن", "noon", "نون"], ["هـ", "haa-end", "هاء"], ["و", "waaw", "واو"], ["ي", "yaa", "ياء"]
+    ];
+
+    const grid = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const stopBtn = document.getElementById("stopBtn");
+
+    let currentAudio = null;
+    let activeCard = null;
+
+    function clearHighlight() {
+      if (activeCard) {
+        activeCard.classList.remove("is-playing");
+        activeCard = null;
+      }
+    }
+
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      clearHighlight();
+      statusEl.textContent = "تم الإيقاف. اضغط على أي حرف للاستماع.";
+    }
+
+    stopBtn.addEventListener("click", stopAudio);
+
+    for (const [glyph, slug, label] of LETTERS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "letter-card";
+      btn.innerHTML = `<span class="glyph">${glyph}</span><span class="name">${label}</span>`;
+
+      btn.addEventListener("click", () => {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        clearHighlight();
+
+        const audio = new Audio(`./audio/letters/${slug}.mp3`);
+        currentAudio = audio;
+        activeCard = btn;
+        btn.classList.add("is-playing");
+        statusEl.textContent = `يُقرأ الآن: ${label} (${glyph})`;
+
+        audio.addEventListener("ended", () => {
+          clearHighlight();
+          statusEl.textContent = `اكتملت قراءة: ${label}`;
+        });
+
+        audio.play().catch(() => {
+          clearHighlight();
+          statusEl.textContent = `تعذّر العثور على الملف: ./audio/letters/${slug}.mp3`;
+        });
+      });
+
+      grid.appendChild(btn);
+    }
+  </script>
+</body>
+</html>
