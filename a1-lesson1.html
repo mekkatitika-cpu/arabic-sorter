@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A1 · التحية والتعارف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2f4;color:#14324a;font:1.1rem/1.8 "Noto Naskh Arabic","Amiri",serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{margin:8px 0;font-size:1.6rem}
+a{color:#14324a}
+#bar{display:flex;gap:6px}#bar i{flex:1;height:8px;border-radius:4px;background:#c3d5dc}#bar i.on{background:#0f7c86}
+section{margin-top:20px}
+.door{background:#14537d;border-radius:200px 200px 16px 16px;padding:80px 14px 16px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.line{display:flex;gap:8px;align-items:center;margin:8px 0}.line.b{flex-direction:row-reverse}
+.who{font-size:2.6rem}
+.say{background:#fff;border:0;border-radius:18px;padding:8px 14px;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.say b{display:block;font-size:1.4rem}.say small{display:none;font-family:system-ui}.tr .say small{display:block}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid #14537d;background:#fff;color:#14537d;border-radius:12px;padding:8px 16px;margin:4px}
+.main{background:#e9a825;border-color:#e9a825;color:#14324a;font-weight:700}
+.ok{background:#bfe8cf}.no{background:#f7d0c8}
+#built{min-height:56px;border-bottom:3px dashed #14537d}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a href="./index.html">الصفحة الرئيسية</a>
+<h1>التحية والتعارف</h1>
+<div id="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+<section id="s0">
+  <p>اضغط «التالي» وشاهد اللقاء. اضغط على أي جملة لتسمعها.</p>
+  <div class="door" id="scene"></div>
+  <button class="btn main" id="next">التالي</button>
+  <button class="btn" id="tr" aria-pressed="false">English</button>
+</section>
+
+<section id="s1" hidden>
+  <p>استمع، ثم اختر المعنى.</p>
+  <button class="btn" id="hear">🔊 استمع</button>
+  <div id="opts" dir="ltr"></div>
+</section>
+
+<section id="s2" hidden>
+  <p>رتّب كلمات الجملة.</p>
+  <p id="hint" dir="ltr"></p>
+  <div id="built"></div>
+  <div id="words"></div>
+  <p id="fb" role="status"></p>
+</section>
+
+<section id="s3" hidden>
+  <p>الآن دورك. قل: <b>السلام عليكم، اسمي …، أنا من …</b></p>
+  <button class="btn main" id="rec">🎙️ ابدأ التسجيل</button>
+  <p id="rmsg" role="status"></p>
+  <audio id="play" controls hidden></audio>
+  <p><button class="btn" id="done">أنهيت الدرس</button></p>
+</section>
+
+<section id="s4" hidden>
+  <h2>أحسنت! 🎉</h2>
+  <p>تدرّبت اليوم على أن:</p>
+  <ul><li>تحيّي وترد التحية</li><li>تقول اسمك وبلدك</li><li>تسأل شخصاً عن اسمه وبلده</li></ul>
+  <p>هذا يكفي لليوم. إلى اللقاء!</p>
+  <button class="btn" onclick="location.reload()">أعد الدرس</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const L=[
+ ['a','السَّلامُ عَلَيْكُم','Peace be upon you (hello)'],
+ ['b','وَعَلَيْكُمُ السَّلامُ وَرَحْمَةُ الله','And peace and God’s mercy be upon you'],
+ ['a','ما اسْمُكِ؟','What is your name? (to a woman)'],
+ ['b','اسْمي سَلْمى، وَأَنْتَ؟','My name is Salma, and you? (to a man)'],
+ ['a','أَنا آدَم. مِنْ أَيْنَ أَنْتِ؟','I am Adam. Where are you from?'],
+ ['b','أَنا مِنَ الجَزائِر','I am from Algeria'],
+ ['a','أَهْلاً وَسَهْلاً، تَشَرَّفْتُ بِمَعْرِفَتِكِ','Welcome, nice to meet you']];
+function say(i){
+  const a=new Audio(`./audio/a1/${i+1}.mp3`);
+  let used=false;
+  const robot=()=>{ if(used||!window.speechSynthesis)return; used=true;
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(L[i][1]); u.lang='ar-SA'; u.rate=.8; speechSynthesis.speak(u); };
+  a.onerror=robot; a.play().catch(robot);
+}
+function step(n){ for(let i=0;i<5;i++)$('s'+i).hidden=i!==n; document.querySelectorAll('#bar i').forEach((e,i)=>e.classList.toggle('on',i<=n)); }
+
+let shown=0;
+function addLine(){
+  const [w,ar,en]=L[shown], i=shown++, d=document.createElement('div');
+  d.className='line '+w;
+  d.innerHTML=`<span class="who">${w==='a'?'👨🏽':'👩🏻'}</span><button class="say"><b>${ar}</b><small dir="ltr">${en}</small></button>`;
+  d.querySelector('button').onclick=()=>say(i);
+  $('scene').append(d);
+  if($('scene').children.length>4)$('scene').firstChild.remove();
+  say(i);
+}
+$('next').onclick=()=>{ if(shown<L.length){addLine(); if(shown===L.length)$('next').textContent='إلى اللعبة الأولى';} else {step(1);quiz();} };
+$('tr').onclick=e=>{const on=document.body.classList.toggle('tr'); e.target.setAttribute('aria-pressed',on);};
+
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const Q=mix([0,2,4,5,6]); let q=0;
+function quiz(){
+  const i=Q[q]; $('hear').onclick=()=>say(i); say(i);
+  $('opts').innerHTML='';
+  mix([i,...mix(Q.filter(x=>x!==i)).slice(0,2)]).forEach(j=>{
+    const b=document.createElement('button'); b.className='btn'; b.textContent=L[j][2];
+    b.onclick=()=>{ if(j!==i){b.classList.add('no');return;} b.classList.add('ok');
+      $('opts').querySelectorAll('button').forEach(x=>x.disabled=true);
+      setTimeout(()=>{ if(++q<Q.length)quiz(); else {step(2);order();} },900); };
+    $('opts').append(b);
+  });
+}
+const S=[2,5,6,4]; let s=0;
+function order(){
+  const i=S[s], words=L[i][1].split(' '); let got=0;
+  $('hint').textContent=L[i][2]; $('built').textContent=''; $('words').innerHTML=''; $('fb').textContent='';
+  let m=mix(words); if(m.join()===words.join())m.reverse();
+  m.forEach(w=>{const b=document.createElement('button'); b.className='btn'; b.textContent=w;
+    b.onclick=()=>{ if(w!==words[got]){$('fb').textContent='ليست هذه الكلمة التالية، حاول مرة أخرى.';return;}
+      $('fb').textContent=''; $('built').textContent+=w+' '; b.remove();
+      if(++got===words.length){say(i);$('fb').textContent='صحيح!'; setTimeout(()=>{ if(++s<S.length)order(); else step(3); },1800);} };
+    $('words').append(b);
+  });
+}
+let rec;
+$('rec').onclick=async()=>{
+  if(rec&&rec.state==='recording'){rec.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true}), parts=[];
+    rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); $('play').src=URL.createObjectURL(new Blob(parts,{type:rec.mimeType})); $('play').hidden=false; $('rec').textContent='🎙️ سجّل من جديد'; $('rmsg').textContent='استمع إلى نفسك وقارن.'; };
+    rec.start(); $('rec').textContent='⏹️ أوقف التسجيل'; $('rmsg').textContent='التسجيل جارٍ…';
+  }catch(e){ $('rmsg').textContent='تعذّر تشغيل الميكروفون. اسمح للمتصفح باستعماله ثم أعد المحاولة.'; }
+};
+$('done').onclick=()=>{ if(rec&&rec.state==='recording')rec.stop(); step(4); };
+</script>
+</body>
+</html>
