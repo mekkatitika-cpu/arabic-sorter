@@ -1,0 +1,11 @@
+body{margin:0;padding:16px;font-family:"Noto Naskh Arabic","Amiri",system-ui,sans-serif;background:linear-gradient(160deg,#fff4d6,#dff5f1 45%,#ece6ff) fixed;color:#1b2150}
+main{max-width:860px;margin:auto}h1{text-align:center;color:#5b2ea6}a{color:#5b2ea6;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{display:block;border-radius:24px;padding:22px;text-align:center;text-decoration:none;color:#fff;font-size:1.3rem;box-shadow:0 6px 0 #0002;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}.card span{display:block;font-size:3rem}
+.c1{background:#c2306b}.c2{background:#0b7a75}.c3{background:#5b2ea6}.c4{background:#b45309}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.letters button{font:700 1.6rem serif;border:0;border-radius:14px;background:#fff;color:#5b2ea6;padding:6px;cursor:pointer;box-shadow:0 3px 0 #0002}
+.letters button.on{background:#c2306b;color:#fff}
+.board{position:relative;max-width:640px;margin:12px auto}.board img{width:100%;display:block;border-radius:12px;background:#fff}
+.board button{position:absolute;background:none;border:3px solid transparent;border-radius:10px;cursor:pointer}.board button:hover,.board button:focus-visible,.board button.on{border-color:#c2306b}
+.forms{text-align:center;font-size:2.4rem;letter-spacing:.2em}#msg{text-align:center;color:#a11;min-height:1.6em}
