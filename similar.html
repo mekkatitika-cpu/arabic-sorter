@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحروف المتشابهة</title>
+<link rel="stylesheet" href="./style.css">
+<style>h1+small{display:block;text-align:center;margin:-14px 0 20px}footer{margin-top:36px;text-align:center}</style>
+</head>
+<body>
+<main>
+<a href="./index.html">→ الرئيسية</a>
+<h1>الحروف المتشابهة</h1>
+<small dir="ltr">Which letter does the word start with?</small>
+<p>اختر زوجاً، استمع إلى الكلمة، ثم اختر الحرف الذي تبدأ به.</p>
+<nav class="letters" id="pairs"></nav>
+<div id="game" style="text-align:center" hidden><p><button type="button" class="card c2" id="hear">🔊 استمع</button></p><p class="letters" id="ans"></p><p id="msg" role="status"></p></div>
+<script>
+const P=[["ت", "ط", ["./Tamr.mp3", "./Tuffah.mp3", "./Tin.mp3"], ["./audio/words/16-1.mp3", "./audio/words/16-2.mp3", "./audio/words/16-3.mp3", "./audio/words/16-4.mp3", "./audio/words/16-5.mp3", "./audio/words/16-10.mp3", "./audio/words/16-11.mp3", "./audio/words/16-12.mp3"]], ["س", "ص", ["./audio/words/12-1.mp3", "./audio/words/12-2.mp3", "./audio/words/12-3.mp3", "./audio/words/12-4.mp3"], ["./audio/words/14-1.mp3", "./audio/words/14-2.mp3", "./audio/words/14-3.mp3", "./audio/words/14-4.mp3", "./audio/words/14-5.mp3", "./audio/words/14-6.mp3"]], ["ح", "هـ", ["./audio/words/6-1.mp3", "./audio/words/6-2.mp3", "./audio/words/6-3.mp3"], ["./audio/words/26-1.mp3", "./audio/words/26-2.mp3", "./audio/words/26-3.mp3"]], ["د", "ض", ["./audio/words/8-1.mp3", "./audio/words/8-2.mp3", "./audio/words/8-3.mp3"], ["./audio/words/15-1.mp3", "./audio/words/15-2.mp3", "./audio/words/15-3.mp3", "./audio/words/15-5.mp3", "./audio/words/15-7.mp3", "./audio/words/15-8.mp3"]], ["ذ", "ظ", ["./audio/words/9-2.mp3", "./audio/words/9-3.mp3", "./audio/words/9-4.mp3", "./audio/words/9-8.mp3", "./audio/words/9-9.mp3", "./audio/words/9-10.mp3", "./audio/words/9-11.mp3"], ["./audio/words/17-1.mp3", "./audio/words/17-2.mp3", "./audio/words/17-3.mp3", "./audio/words/17-4.mp3"]], ["ق", "ك", ["./audio/words/21-1.mp3", "./audio/words/21-2.mp3", "./audio/words/21-3.mp3", "./audio/words/21-4.mp3"], ["./audio/words/22-1.mp3", "./audio/words/22-2.mp3", "./audio/words/22-3.mp3"]], ["غ", "خ", ["./audio/words/19-1.mp3", "./audio/words/19-2.mp3", "./audio/words/19-4.mp3", "./audio/words/19-5.mp3", "./audio/words/19-7.mp3"], ["./audio/words/7-1.mp3", "./audio/words/7-2.mp3", "./audio/words/7-3.mp3", "./audio/words/7-4.mp3", "./audio/words/7-5.mp3"]], ["ع", "أ", ["./audio/words/18-1.mp3", "./audio/words/18-2.mp3", "./audio/words/18-3.mp3"], ["./audio/words/1-1.mp3", "./audio/words/1-2.mp3"]]];
+let au,word,side,pair,ok=0,n=0,done;
+const play=()=>{if(au)au.pause();au=new Audio(word);au.play().catch(()=>msg.textContent='تعذّر تشغيل الصوت.');};
+hear.onclick=play;
+function next(){done=false;side=Math.random()<.5?0:1;const L=pair[2+side];let w;do{w=L[Math.random()*L.length|0]}while(w===word);word=w;msg.textContent='';[...ans.children].forEach(b=>b.disabled=false);play();}
+P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0]+' / '+p[1];pairs.append(b);
+  b.onclick=()=>{pair=p;ok=n=0;game.hidden=false;[...pairs.children].forEach(x=>x.classList.toggle('on',x===b));ans.innerHTML='';
+    [0,1].forEach(i=>{const a=document.createElement('button');a.textContent=p[i];a.onclick=()=>{if(done)return;done=true;n++;
+      if(i===side){ok++;msg.textContent='أحسنت! ';}else msg.textContent='الصحيح: '+p[side]+' ';
+      msg.textContent+='('+ok+'/'+n+')';setTimeout(next,1600);};ans.append(a);});next();};});
+</script>
+</main>
+</body>
+</html>
