@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفصحى · المستوى الأول</title>
+<link rel="stylesheet" href="./style.css">
+<style>details,#test{background:#fff;border-radius:16px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:700;font-size:1.25rem}
+.v{display:flex;flex-wrap:wrap;gap:8px}.v span,.o button,.say{background:#eef;border:0;border-radius:10px;padding:6px 12px;font:inherit;text-align:center}
+small{display:block;font-family:system-ui}.say{display:block;width:100%;text-align:start;margin:6px 0;cursor:pointer;font-size:1.3rem}.say small{font-size:.85rem}
+.o button{margin:4px;cursor:pointer}.o .ok{background:#bfe8cf}.o .no{background:#f7d0c8}</style>
+</head>
+<body>
+<main>
+<a href="./fusha.html">→ الفصحى</a>
+<h1>الفصحى: المستوى الأول (A1)</h1>
+<p dir="ltr">Open a lesson, read the dialogue, tap a line to listen, then answer.</p>
+<div id="list"></div>
+<div id="test"><h2>اختبار نهاية المستوى</h2><div id="qs"></div><p id="score" role="status"></p></div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const D=[["التحية", "Greetings", [["مَرْحَباً", "hello"], ["صَباحُ الخَيْر", "good morning"], ["كَيْفَ الحال؟", "how are you?"], ["شُكْراً", "thank you"]], [["صَباحُ الخَيْرِ يا لَيْلى", "Good morning, Layla"], ["صَباحُ النُّورِ يا كَريم، كَيْفَ حالُكَ؟", "Good morning, Karim. How are you?"], ["بِخَيْرٍ وَالحَمْدُ لِلّه، وَأَنْتِ؟", "Fine, thank God. And you?"], ["بِخَيْر، شُكْراً", "Fine, thank you"]], "نقول «حالُكَ» للمذكر و«حالُكِ» للمؤنث.", "الرد على «صباح الخير»", ["صباح النور", "مساء الخير", "مع السلامة"]], ["التعارف", "Introductions", [["اِسْم", "name"], ["بَلَد", "country"], ["مَدينة", "city"], ["طالِب", "student"]], [["ما اسْمُكِ؟", "What is your name?"], ["اسْمي سارة، وَأَنْتَ؟", "I am Sara, and you?"], ["أَنا يوسُف، أَنا طالِبٌ مِنْ كَنَدا", "I am Yusuf, a student from Canada"], ["أَهْلاً وَسَهْلاً", "Welcome"]], "لا نحتاج إلى فعل «يكون» في الحاضر: أنا طالب.", "I am a student", ["أنا طالب", "أنا أكون طالب", "طالب هو أنا"]], ["الضمائر", "Pronouns", [["أَنا", "I"], ["أَنْتَ / أَنْتِ", "you"], ["هُوَ / هِيَ", "he / she"], ["نَحْنُ", "we"], ["هُمْ", "they"]], [["مَنْ هُوَ؟", "Who is he?"], ["هُوَ أَخي، وَهِيَ أُخْتي", "He is my brother, and she is my sister"], ["هَلْ أَنْتُمْ مِنْ دُبَي؟", "Are you from Dubai?"], ["نَعَمْ، نَحْنُ مِنْ دُبَي", "Yes, we are from Dubai"]], "للجمع: أنتم، أنتنّ، هم، هنّ. وللمثنى: أنتما، هما.", "We", ["نحن", "هم", "أنتم"]], ["الضمائر المتصلة", "Possessives", [["بَيْتي", "my house"], ["بَيْتُكَ", "your house"], ["بَيْتُهُ", "his house"], ["بَيْتُها", "her house"], ["بَيْتُنا", "our house"]], [["هَلْ هذا كِتابُكِ؟", "Is this your book?"], ["لا، هذا كِتابُها", "No, this is her book"], ["وَأَيْنَ كِتابُكِ أَنْتِ؟", "And where is yours?"], ["كِتابي في البَيْت", "My book is at home"]], "نضيف الضمير إلى آخر الاسم، ونحذف «ال».", "her book", ["كتابها", "كتابه", "الكتابها"]], ["هذا وهذه", "This is", [["هذا", "this (m)"], ["هذِهِ", "this (f)"], ["كَبير", "big"], ["جَديد", "new"], ["غُرْفة", "room"]], [["ما هذا؟", "What is this?"], ["هذا مِفْتاحُ غُرْفَتي", "This is my room key"], ["هَلْ هذِهِ غُرْفَةٌ كَبيرة؟", "Is this a big room?"], ["لا، هِيَ صَغيرةٌ وَجَميلة", "No, it is small and pretty"]], "الصفة تأتي بعد الاسم وتطابقه: غرفة كبيرة.", "a new car", ["سيارة جديدة", "جديدة سيارة", "سيارة جديد"]], ["كانَ", "Was", [["كُنْتُ", "I was"], ["كانَ", "he was"], ["كانَتْ", "she was"], ["أَمْسِ", "yesterday"], ["مُتْعَب", "tired"]], [["أَيْنَ كُنْتِ أَمْسِ؟", "Where were you yesterday?"], ["كُنْتُ في العَمَل", "I was at work"], ["وَكَيْفَ كانَ يَوْمُك؟", "How was your day?"], ["كانَ طَويلاً", "It was long"]], "بعد «كان» يُنصب الخبر: كان طويلاً.", "She was tired", ["كانت متعبةً", "كان متعبةً", "كنتُ متعبةً"]], ["الأفعال اليومية", "Daily verbs", [["أَعْمَلُ", "I work"], ["أَدْرُسُ", "I study"], ["أَسْكُنُ", "I live"], ["أَشْرَبُ", "I drink"]], [["ماذا تَفْعَلينَ في الصَّباح؟", "What do you do in the morning?"], ["أَشْرَبُ القَهْوةَ ثُمَّ أَذْهَبُ إِلى العَمَل", "I drink coffee, then go to work"], ["وَأَيْنَ تَسْكُنين؟", "And where do you live?"], ["أَسْكُنُ في لَنْدَن", "I live in London"]], "المضارع: أَكتب، تَكتب، تَكتبين، يَكتب، تَكتب، نَكتب.", "We study", ["ندرس", "أدرس", "يدرس"]], ["عندي", "To have", [["عِنْدي", "I have"], ["عِنْدَكَ", "you have"], ["لَيْسَ عِنْدي", "I do not have"], ["مَوْعِد", "appointment"], ["وَقْت", "time"]], [["هَلْ عِنْدَكِ وَقْتٌ اليَوْم؟", "Do you have time today?"], ["لا، عِنْدي مَوْعِدٌ مَعَ الطَّبيب", "No, I have a doctor’s appointment"], ["وَغَداً؟", "And tomorrow?"], ["غَداً لَيْسَ عِنْدي شَيْء", "Tomorrow I have nothing"]], "«عند» ظرف وليس فعلاً، فنضيف إليه الضمير.", "She has", ["عندها", "عنده", "عندي"]], ["حروف الجر", "Prepositions", [["في", "in"], ["عَلى", "on"], ["مِنْ", "from"], ["إِلى", "to"], ["مَعَ", "with"]], [["أَيْنَ المِفْتاح؟", "Where is the key?"], ["عَلى الطّاوِلة", "On the table"], ["لا أَراه. رُبَّما في الحَقيبة", "I don’t see it. Maybe in the bag"], ["نَعَمْ، هُوَ في الحَقيبة", "Yes, it is in the bag"]], "الاسم بعد حرف الجر مجرور: في البيتِ.", "from school to home", ["من المدرسة إلى البيت", "في المدرسة على البيت", "إلى المدرسة من البيت"]], ["الاستفهام", "Questions", [["ماذا", "what"], ["أَيْنَ", "where"], ["مَتى", "when"], ["مَنْ", "who"], ["لِماذا", "why"], ["كَيْفَ", "how"]], [["لِماذا تَتَعَلَّمُ العَرَبِيّة؟", "Why are you learning Arabic?"], ["لِأَنَّ زَوْجَتي عَرَبِيّة", "Because my wife is Arab"], ["وَمَتى بَدَأْت؟", "And when did you start?"], ["قَبْلَ شَهْر", "A month ago"]], "«هل» لسؤال جوابه نعم أو لا.", "When?", ["متى", "أين", "من"]], ["الأرقام", "Numbers", [["واحِد", "1"], ["اِثْنان", "2"], ["ثَلاثة", "3"], ["أَرْبَعة", "4"], ["خَمْسة", "5"], ["سِتّة", "6"], ["سَبْعة", "7"], ["ثَمانية", "8"], ["تِسْعة", "9"], ["عَشَرة", "10"]], [["كَمْ ثَمَنُ هذا؟", "How much is this?"], ["خَمْسةُ دَراهِم", "Five dirhams"], ["أُريدُ اثْنَيْنِ مِنْ فَضْلِك", "I would like two, please"], ["تَفَضَّل، المَجْموعُ عَشَرة", "Here you are, ten in total"]], "من 3 إلى 10 يخالف العددُ المعدود: ثلاثة كتب، ثلاث سيارات.", "7", ["سبعة", "تسعة", "ستة"]], ["الأيام والأشهر", "Days and months", [["الأَحَد", "Sunday"], ["الاِثْنَيْن", "Monday"], ["الثُّلاثاء", "Tuesday"], ["الأَرْبِعاء", "Wednesday"], ["الخَميس", "Thursday"], ["الجُمُعة", "Friday"], ["السَّبْت", "Saturday"], ["يَناير", "January"], ["فِبْرايِر", "February"], ["مارِس", "March"]], [["ما اليَوْم؟", "What day is it?"], ["اليَوْمُ السَّبْت", "Today is Saturday"], ["وَمَتى عُطْلَتُك؟", "When is your holiday?"], ["في شَهْرِ مارِس", "In March"]], "أسماء الأشهر تختلف بين البلدان، ففي الجزائر «جانفي».", "Friday", ["الجمعة", "الخميس", "السبت"]], ["الساعة", "Time", [["السّاعة", "hour"], ["الرُّبْع", "quarter"], ["النِّصْف", "half"], ["دَقيقة", "minute"], ["إِلّا", "to / minus"]], [["كَمِ السّاعةُ الآن؟", "What time is it?"], ["السّاعةُ الثّالِثةُ وَالنِّصْف", "It is half past three"], ["مَتى الدَّرْس؟", "When is the lesson?"], ["في الرّابِعةِ إِلّا رُبْعاً", "At quarter to four"]], "الساعة بالعدد الترتيبي: الثالثة، الرابعة، وأولها «الواحدة».", "half past two", ["الثانية والنصف", "الثالثة إلا نصف", "النصف والثانية"]]];
+let au;
+const el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h;if(c)e.className=c;return e};
+function quiz(q,o,done){
+  const box=el('div','<p><b>'+q+'</b></p>','o'); let first=true;
+  o.map((x,i)=>[Math.random(),x,i]).sort((a,b)=>a[0]-b[0]).forEach(([,x,i])=>{
+    const b=el('button',x); b.type='button';
+    b.onclick=()=>{ if(done){ if(!first)return; first=false; done(i===0); } b.className=i===0?'ok':'no'; };
+    box.append(b);
+  });
+  return box;
+}
+let right=0,count=0;
+D.forEach(([t,en,v,d,rule,q,o],n)=>{
+  const s=el('details','<summary>'+(n+1)+'. '+t+' · <span dir="ltr">'+en+'</span></summary><div class="v">'+v.map(([a,b])=>'<span>'+a+'<small dir="ltr">'+b+'</small></span>').join('')+'</div><h3>الحوار</h3>');
+  d.forEach(([a,b],i)=>{const l=el('button',(i%2?'👩 ':'👨 ')+a+'<small dir="ltr">'+b+'</small>','say');l.type='button';
+    l.onclick=()=>{if(au)au.pause();msg.textContent='';au=new Audio('./audio/f1/'+(n+1)+'-'+(i+1)+'.mp3');au.play().catch(()=>alert('لم يُضَف التسجيل بعد'));};s.append(l);});
+  s.append(el('p','💡 '+rule),quiz(q,o)); list.append(s);
+  qs.append(quiz((n+1)+'. '+q,o,ok=>{count++;if(ok)right++;
+    score.textContent=count<D.length?count+' / '+D.length:'نتيجتك '+right+' من '+D.length+(right>=10?'. أحسنت، نجحت!':'. راجع الدروس ثم أعد تحميل الصفحة وحاول مرة أخرى.');}));
+});
+</script>
+</body>
+</html>
